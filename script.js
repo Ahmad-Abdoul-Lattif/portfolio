@@ -37,15 +37,22 @@
     return 'en';
   }
 
+  // Chaque page se déclare via <body data-page="..."> ("home" pour index.html, "method" pour methode.html).
+  var page = document.body ? document.body.getAttribute('data-page') : null;
+
   function applyLang(lang) {
     root.lang = lang;
 
-    var title = document.querySelector('title');
-    if (title && title.dataset[lang]) document.title = title.dataset[lang];
+    // Titre et description : chaque page porte ses propres traductions (data-fr / data-en dans son <head>).
+    // On ne touche à rien sur une page qui ne se déclare pas, pour ne jamais écraser ses métadonnées.
+    if (page) {
+      var title = document.querySelector('head > title');
+      if (title && title.dataset[lang]) document.title = title.dataset[lang];
 
-    document.querySelectorAll('meta[data-fr][data-en]').forEach(function (meta) {
-      meta.setAttribute('content', meta.dataset[lang]);
-    });
+      document.querySelectorAll('head > meta[data-fr][data-en]').forEach(function (meta) {
+        meta.setAttribute('content', meta.dataset[lang]);
+      });
+    }
 
     var ogLocale = document.querySelector('meta[property="og:locale"]');
     var ogAlt = document.querySelector('meta[property="og:locale:alternate"]');
@@ -144,9 +151,12 @@
     });
   }
 
-  /* ---------- Lien actif (IntersectionObserver) ---------- */
+  /* ---------- Lien actif (IntersectionObserver), uniquement sur l'accueil ----------
+     Sur les autres pages, le lien actif est fixé dans le HTML (aria-current="page"). */
 
-  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-list a[href^="#"]'));
+  var links = page === 'home'
+    ? Array.prototype.slice.call(document.querySelectorAll('.nav-list a[href^="#"]'))
+    : [];
 
   function setActive(id) {
     links.forEach(function (a) {

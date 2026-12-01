@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <title data-fr="Comment je sécurise une infrastructure · Ahmad Abdoul Latif SAWADOGO" data-en="How I secure an infrastructure · Ahmad Abdoul Latif SAWADOGO">Comment je sécurise une infrastructure · Ahmad Abdoul Latif SAWADOGO</title>
+  <meta name="description" content="Le cadre que je suis pour sécuriser une infrastructure, de la définition du périmètre à la vérification finale : cadrer, inventorier, durcir, contrôler les accès, superviser, vérifier." data-fr="Le cadre que je suis pour sécuriser une infrastructure, de la définition du périmètre à la vérification finale : cadrer, inventorier, durcir, contrôler les accès, superviser, vérifier." data-en="The framework I follow to secure an infrastructure, from defining the scope to the final check: scope, inventory, harden, control access, monitor, verify.">
+  <meta name="author" content="Ahmad Abdoul Latif SAWADOGO">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0a0c">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ahmad Abdoul Latif SAWADOGO">
+  <meta property="og:title" content="Comment je sécurise une infrastructure" data-fr="Comment je sécurise une infrastructure" data-en="How I secure an infrastructure">
+  <meta property="og:description" content="Six phases, de la définition du périmètre à la vérification finale." data-fr="Six phases, de la définition du périmètre à la vérification finale." data-en="Six phases, from defining the scope to the final check.">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0c'/%3E%3Crect x='5' y='5' width='22' height='22' rx='3' fill='%23ff5b1f'/%3E%3Cpath d='M11 22l4.2-12h1.6L21 22h-2.6l-.9-2.8h-3.1l-.9 2.8zm4.1-5h1.8L16 14.2z' fill='%230a0a0c'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="styles.css?v=2026-12c">
+  <script src="script.js?v=2026-12c" defer></script>
+</head>
+<body data-page="method">
+  <a class="skip-link" href="#main"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
+
+  <header class="site-header">
+    <div class="bar">
+      <a class="logo" href="index.html"><span class="logo-mark">ASL</span> <span class="logo-name">Sawadogo</span></a>
+
+      <nav class="nav" aria-label="Navigation principale" data-aria-fr="Navigation principale" data-aria-en="Main navigation">
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list">
+          <span class="menu-icon" aria-hidden="true"></span>
+          <span lang="fr">Menu</span><span lang="en">Menu</span>
+        </button>
+        <ul class="nav-list" id="nav-list">
+          <li><a href="index.html#profile"><span lang="fr">Profil</span><span lang="en">Profile</span></a></li>
+          <li><a href="index.html#work"><span lang="fr">Travaux</span><span lang="en">Work</span></a></li>
+          <li><a href="methode.html" aria-current="page"><span lang="fr">Méthode</span><span lang="en">Method</span></a></li>
+          <li><a href="index.html#experience"><span lang="fr">Parcours</span><span lang="en">Experience</span></a></li>
+          <li><a href="index.html#skills"><span lang="fr">Compétences</span><span lang="en">Skills</span></a></li>
+          <li><a href="index.html#contact"><span lang="fr">Contact</span><span lang="en">Contact</span></a></li>
+          <li class="nav-cv-item"><a class="nav-cv" href="https://github.com/Ahmad-Abdoul-Lattif/Mon-CV/raw/master/CV_Ahmad_Sawadogo.pdf" target="_blank" rel="noopener noreferrer"><span lang="fr">Télécharger le CV</span><span lang="en">Download résumé</span></a></li>
+        </ul>
+      </nav>
+
+      <button class="lang-pill" type="button" id="lang-btn">
+        <span class="sr-only" lang="fr">Changer de langue : </span><span class="sr-only" lang="en">Change language: </span>
+        <span class="lang-code" data-code="fr">FR</span><span class="lang-code" data-code="en">EN</span>
+      </button>
+
+      <a class="btn btn-cv" href="https://github.com/Ahmad-Abdoul-Lattif/Mon-CV/raw/master/CV_Ahmad_Sawadogo.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero page-hero" id="top" aria-labelledby="method-title">
+      <div class="page-hero-inner">
+        <p class="eyebrow"><span class="slash" aria-hidden="true">//&nbsp;</span><span lang="fr">Méthode</span><span lang="en">Method</span></p>
+        <h1 class="page-title" id="method-title">
+          <span lang="fr">Comment je <span class="glow">sécurise</span> une infrastructure</span>
+          <span lang="en">How I <span class="glow">secure</span> an infrastructure</span>
+        </h1>
+        <p class="page-lede" lang="fr">Le cadre que je suis, de la définition du périmètre à la vérification finale. Il vient de mon travail chez TICANALYSE et de mes labs, et je l’adapte au contexte et aux moyens de chaque équipe.</p>
+        <p class="page-lede" lang="en">The framework I follow, from defining the scope to the final check. It comes from my work at TICANALYSE and from my labs, and I adapt it to the context and resources of each team.</p>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" lang="fr">
+        <div class="marquee-group">
+          <span>Cadrer</span><span class="sep">◆</span><span>Inventorier</span><span class="sep">◆</span><span>Durcir</span><span class="sep">◆</span><span>Contrôler les accès</span><span class="sep">◆</span><span>Superviser</span><span class="sep">◆</span><span>Vérifier</span><span class="sep">◆</span>
+          <span>Cadrer</span><span class="sep">◆</span><span>Inventorier</span><span class="sep">◆</span><span>Durcir</span><span class="sep">◆</span><span>Contrôler les accès</span><span class="sep">◆</span><span>Superviser</span><span class="sep">◆</span><span>Vérifier</span><span class="sep">◆</span>
+        </div>
+        <div class="marquee-group">
+          <span>Cadrer</span><span class="sep">◆</span><span>Inventorier</span><span class="sep">◆</span><span>Durcir</span><span class="sep">◆</span><span>Contrôler les accès</span><span class="sep">◆</span><span>Superviser</span><span class="sep">◆</span><span>Vérifier</span><span class="sep">◆</span>
+          <span>Cadrer</span><span class="sep">◆</span><span>Inventorier</span><span class="sep">◆</span><span>Durcir</span><span class="sep">◆</span><span>Contrôler les accès</span><span class="sep">◆</span><span>Superviser</span><span class="sep">◆</span><span>Vérifier</span><span class="sep">◆</span>
+        </div>
+      </div>
+      <div class="marquee-track" lang="en">
+        <div class="marquee-group">
+          <span>Scope</span><span class="sep">◆</span><span>Inventory</span><span class="sep">◆</span><span>Harden</span><span class="sep">◆</span><span>Control access</span><span class="sep">◆</span><span>Monitor</span><span class="sep">◆</span><span>Verify</span><span class="sep">◆</span>
+          <span>Scope</span><span class="sep">◆</span><span>Inventory</span><span class="sep">◆</span><span>Harden</span><span class="sep">◆</span><span>Control access</span><span class="sep">◆</span><span>Monitor</span><span class="sep">◆</span><span>Verify</span><span class="sep">◆</span>
+        </div>
+        <div class="marquee-group">
+          <span>Scope</span><span class="sep">◆</span><span>Inventory</span><span class="sep">◆</span><span>Harden</span><span class="sep">◆</span><span>Control access</span><span class="sep">◆</span><span>Monitor</span><span class="sep">◆</span><span>Verify</span><span class="sep">◆</span>
+          <span>Scope</span><span class="sep">◆</span><span>Inventory</span><span class="sep">◆</span><span>Harden</span><span class="sep">◆</span><span>Control access</span><span class="sep">◆</span><span>Monitor</span><span class="sep">◆</span><span>Verify</span><span class="sep">◆</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- LES 6 PHASES -->
+    <section class="section" id="phases" aria-labelledby="phases-title">
+      <h2 class="section-title" id="phases-title"><span class="slash" aria-hidden="true">//&nbsp;</span><span lang="fr">Les 6 phases</span><span lang="en">The 6 phases</span></h2>
+
+      <ol class="phase-grid">
+        <li class="phase-card">
+          <span class="phase-num" aria-hidden="true">1</span>
+          <h3 class="phase-title"><span lang="fr">Cadrer le périmètre</span><span lang="en">Define the scope</span></h3>
+          <p lang="fr">Lister les serveurs, les services et les données concernés. Savoir qui y accède et qui valide les changements. Poser un cadre écrit avant de commencer.</p>
+          <p lang="en">List the servers, services and data involved. Know who accesses them and who approves changes. Agree on a written framework before starting.</p>
+        </li>
+        <li class="phase-card">
+          <span class="phase-num" aria-hidden="true">2</span>
+          <h3 class="phase-title"><span lang="fr">Inventorier</span><span lang="en">Take inventory</span></h3>
+          <p lang="fr">Recenser les machines, les ports ouverts, les services exposés et leurs versions, avec Nmap et la supervision.</p>
+          <p lang="en">Map the machines, open ports, exposed services and their versions, using Nmap and monitoring.</p>
+        </li>
+        <li class="phase-card">
+          <span class="phase-num" aria-hidden="true">3</span>
+          <h3 class="phase-title"><span lang="fr">Durcir</span><span lang="en">Harden</span></h3>
+          <p lang="fr">Appliquer les mises à jour, passer SSH aux clés RSA 4096, filtrer avec le pare-feu pfSense, protéger les applications avec le WAF ModSecurity, couper les services inutiles, organiser les volumes avec LVM.</p>
+          <p lang="en">Apply updates, switch SSH to RSA 4096 keys, filter with the pfSense firewall, protect applications with the ModSecurity WAF, shut down unneeded services, organise volumes with LVM.</p>
+        </li>
+        <li class="phase-card">
+          <span class="phase-num" aria-hidden="true">4</span>
+          <h3 class="phase-title"><span lang="fr">Contrôler les accès</span><span lang="en">Control access</span></h3>
+          <p lang="fr">Centraliser les identités avec OpenLDAP, FreeIPA et Kerberos. Faire passer l’administration par le bastion Teleport&nbsp;: MFA TOTP, sessions enregistrées et rejouables, jetons temporaires.</p>
+          <p lang="en">Centralise identities with OpenLDAP, FreeIPA and Kerberos. Route administration through the Teleport bastion: TOTP MFA, recorded and replayable sessions, temporary tokens.</p>
+        </li>
+        <li class="phase-card">
+          <span class="phase-num" aria-hidden="true">5</span>
+          <h3 class="phase-title"><span lang="fr">Superviser et détecter</span><span lang="en">Monitor and detect</span></h3>
+          <p lang="fr">Suivre la disponibilité et les ressources avec Uptime Kuma et Beszel, détecter avec Wazuh, visualiser avec Grafana. Garder des alertes utiles et non bruyantes.</p>
+          <p lang="en">Track availability and resources with Uptime Kuma and Beszel, detect with Wazuh, visualise with Grafana. Keep alerts useful, not noisy.</p>
+        </li>
+        <li class="phase-card">
+          <span class="phase-num" aria-hidden="true">6</span>
+          <h3 class="phase-title"><span lang="fr">Vérifier et documenter</span><span lang="en">Verify and document</span></h3>
+          <p lang="fr">Faire des tests qui prouvent que la protection marche, documenter la configuration et écrire la procédure de reprise.</p>
+          <p lang="en">Run tests that prove the protection works, document the configuration and write the recovery procedure.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- CAS ILLUSTRATIFS -->
+    <section class="section" id="cases" aria-labelledby="cases-title">
+      <h2 class="section-title" id="cases-title"><span class="slash" aria-hidden="true">//&nbsp;</span><span lang="fr">Cas illustratifs</span><span lang="en">Illustrative cases</span></h2>
+      <p class="section-note" lang="fr">Exemples simplifiés. Les noms de machines (app.example, bastion.example, srv-01) sont fictifs.</p>
+      <p class="section-note" lang="en">Simplified examples. Host names (app.example, bastion.example, srv-01) are fictitious.</p>
+
+      <div class="case-grid">
+        <article class="case-card">
+          <p class="label"><span lang="fr">Exemple · WAF</span><span lang="en">Example · WAF</span></p>
+          <h3 class="case-title"><span lang="fr">Protéger une application derrière un WAF</span><span lang="en">Protect an application behind a WAF</span></h3>
+          <div class="terminal">
+            <div class="terminal-bar"><span class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="terminal-name">app.example</span></div>
+<pre class="terminal-body"><code><span class="t-comment"><span lang="fr"># Injection SQL de test</span><span lang="en"># Test SQL injection</span></span>
+<span class="t-prompt">$</span> curl -I "https://app.example/?id=1'%20OR%20'1'='1"
+HTTP/1.1 403 Forbidden
+
+<span class="t-comment"><span lang="fr"># Requête légitime</span><span lang="en"># Legitimate request</span></span>
+<span class="t-prompt">$</span> curl -I "https://app.example/"
+HTTP/1.1 200 OK
+
+<span class="t-comment"><span lang="fr"># ModSecurity + OWASP CRS : 921 règles actives</span><span lang="en"># ModSecurity + OWASP CRS: 921 active rules</span></span></code></pre>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <p class="label"><span lang="fr">Exemple · Bastion</span><span lang="en">Example · Bastion</span></p>
+          <h3 class="case-title"><span lang="fr">Passer l’administration par un bastion</span><span lang="en">Route administration through a bastion</span></h3>
+          <div class="terminal">
+            <div class="terminal-bar"><span class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="terminal-name">bastion.example</span></div>
+<pre class="terminal-body"><code><span class="t-prompt">$</span> tsh login --proxy=bastion.example --user=admin
+<span class="t-comment"><span lang="fr"># Code TOTP demandé (MFA obligatoire)</span><span lang="en"># TOTP code required (mandatory MFA)</span></span>
+Enter an OTP code from a device: ******
+<span class="t-prompt">$</span> tsh ssh admin@srv-01
+admin@srv-01:~$
+
+<span class="t-comment"><span lang="fr"># Session enregistrée, rejouable depuis le bastion</span><span lang="en"># Session recorded, replayable from the bastion</span></span></code></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- POINTS DE CONTRÔLE -->
+    <section class="light-band" id="checks" aria-labelledby="checks-title">
+      <div class="section light-inner">
+        <h2 class="section-title" id="checks-title"><span class="slash" aria-hidden="true">//&nbsp;</span><span lang="fr">Points de contrôle</span><span lang="en">Checkpoints</span></h2>
+        <p class="light-sub"><span lang="fr">Ce que je vérifie à chaque fois</span><span lang="en">What I check every time</span></p>
+
+        <ul class="check-grid">
+          <li class="check-card">
+            <p class="check-tag"><span lang="fr">Problème</span><span lang="en">Problem</span></p>
+            <h3 class="check-title"><span lang="fr">Comptes par défaut et mots de passe faibles</span><span lang="en">Default accounts and weak passwords</span></h3>
+            <p class="check-fix"><span class="check-fix-label"><span lang="fr">Correctif&nbsp;:</span><span lang="en">Fix:</span></span> <span lang="fr">comptes centralisés dans OpenLDAP et FreeIPA avec Kerberos, MFA TOTP pour l’administration.</span><span lang="en">accounts centralised in OpenLDAP and FreeIPA with Kerberos, TOTP MFA for administration.</span></p>
+          </li>
+          <li class="check-card">
+            <p class="check-tag"><span lang="fr">Problème</span><span lang="en">Problem</span></p>
+            <h3 class="check-title"><span lang="fr">SSH ouvert aux mots de passe</span><span lang="en">SSH open to password login</span></h3>
+            <p class="check-fix"><span class="check-fix-label"><span lang="fr">Correctif&nbsp;:</span><span lang="en">Fix:</span></span> <span lang="fr">SSH durci, authentification par clés RSA 4096 uniquement.</span><span lang="en">hardened SSH, RSA 4096 key authentication only.</span></p>
+          </li>
+          <li class="check-card">
+            <p class="check-tag"><span lang="fr">Problème</span><span lang="en">Problem</span></p>
+            <h3 class="check-title"><span lang="fr">Services et ports inutiles</span><span lang="en">Unneeded services and ports</span></h3>
+            <p class="check-fix"><span class="check-fix-label"><span lang="fr">Correctif&nbsp;:</span><span lang="en">Fix:</span></span> <span lang="fr">inventaire Nmap, services inutiles coupés, filtrage par le pare-feu pfSense.</span><span lang="en">Nmap inventory, unneeded services shut down, filtering by the pfSense firewall.</span></p>
+          </li>
+          <li class="check-card">
+            <p class="check-tag"><span lang="fr">Problème</span><span lang="en">Problem</span></p>
+            <h3 class="check-title"><span lang="fr">Logiciels non mis à jour</span><span lang="en">Outdated software</span></h3>
+            <p class="check-fix"><span class="check-fix-label"><span lang="fr">Correctif&nbsp;:</span><span lang="en">Fix:</span></span> <span lang="fr">versions des services exposés relevées à l’inventaire, mises à jour appliquées.</span><span lang="en">versions of exposed services recorded during inventory, updates applied.</span></p>
+          </li>
+          <li class="check-card">
+            <p class="check-tag"><span lang="fr">Problème</span><span lang="en">Problem</span></p>
+            <h3 class="check-title"><span lang="fr">Accès administrateur non tracé</span><span lang="en">Untraced administrator access</span></h3>
+            <p class="check-fix"><span class="check-fix-label"><span lang="fr">Correctif&nbsp;:</span><span lang="en">Fix:</span></span> <span lang="fr">administration via le bastion Teleport, sessions enregistrées et rejouables.</span><span lang="en">administration through the Teleport bastion, recorded and replayable sessions.</span></p>
+          </li>
+          <li class="check-card">
+            <p class="check-tag"><span lang="fr">Problème</span><span lang="en">Problem</span></p>
+            <h3 class="check-title"><span lang="fr">Aucune alerte sur les événements critiques</span><span lang="en">No alerts on critical events</span></h3>
+            <p class="check-fix"><span class="check-fix-label"><span lang="fr">Correctif&nbsp;:</span><span lang="en">Fix:</span></span> <span lang="fr">détection avec Wazuh, disponibilité suivie par Uptime Kuma et Beszel, alertes utiles et non bruyantes.</span><span lang="en">detection with Wazuh, availability tracked by Uptime Kuma and Beszel, useful rather than noisy alerts.</span></p>
+          </li>
+          <li class="check-card">
+            <p class="check-tag"><span lang="fr">Problème</span><span lang="en">Problem</span></p>
+            <h3 class="check-title"><span lang="fr">Flux en clair</span><span lang="en">Unencrypted traffic</span></h3>
+            <p class="check-fix"><span class="check-fix-label"><span lang="fr">Correctif&nbsp;:</span><span lang="en">Fix:</span></span> <span lang="fr">TLS sur les services exposés derrière Nginx, contrôle du trafic avec Wireshark.</span><span lang="en">TLS on services exposed behind Nginx, traffic checked with Wireshark.</span></p>
+          </li>
+          <li class="check-card">
+            <p class="check-tag"><span lang="fr">Problème</span><span lang="en">Problem</span></p>
+            <h3 class="check-title"><span lang="fr">Disque saturé et sauvegarde jamais testée</span><span lang="en">Full disk and never-tested backup</span></h3>
+            <p class="check-fix"><span class="check-fix-label"><span lang="fr">Correctif&nbsp;:</span><span lang="en">Fix:</span></span> <span lang="fr">volumes LVM extensibles sans coupure (de 18 à 38&nbsp;Go), procédure de reprise documentée et vérifiée.</span><span lang="en">LVM volumes extended with no downtime (from 18 to 38&nbsp;GB), recovery procedure documented and verified.</span></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- OUTILS -->
+    <section class="section" id="tools" aria-labelledby="tools-title">
+      <h2 class="section-title" id="tools-title"><span class="slash" aria-hidden="true">//&nbsp;</span><span lang="fr">Outils</span><span lang="en">Tools</span></h2>
+
+      <dl class="skills tools">
+        <div>
+          <dt>Nmap</dt>
+          <dd><span lang="fr">Inventorier les machines, les ports ouverts et les versions des services exposés.</span><span lang="en">Inventory machines, open ports and versions of exposed services.</span></dd>
+        </div>
+        <div>
+          <dt>pfSense + Nginx + ModSecurity</dt>
+          <dd><span lang="fr">Filtrer le périmètre et protéger les applications web avec les règles OWASP CRS.</span><span lang="en">Filter the perimeter and protect web applications with OWASP CRS rules.</span></dd>
+        </div>
+        <div>
+          <dt>FreeIPA + OpenLDAP + Kerberos</dt>
+          <dd><span lang="fr">Centraliser les identités et l’authentification des utilisateurs et des serveurs.</span><span lang="en">Centralise identities and authentication for users and servers.</span></dd>
+        </div>
+        <div>
+          <dt>Teleport</dt>
+          <dd><span lang="fr">Faire passer l’administration par un bastion avec MFA TOTP et sessions enregistrées.</span><span lang="en">Route administration through a bastion with TOTP MFA and recorded sessions.</span></dd>
+        </div>
+        <div>
+          <dt>Wazuh</dt>
+          <dd><span lang="fr">Détecter les événements de sécurité sur les machines.</span><span lang="en">Detect security events on the machines.</span></dd>
+        </div>
+        <div>
+          <dt>Grafana + Uptime Kuma + Beszel</dt>
+          <dd><span lang="fr">Suivre la disponibilité et les ressources, et visualiser les métriques.</span><span lang="en">Track availability and resources, and visualise metrics.</span></dd>
+        </div>
+        <div>
+          <dt>Docker + Portainer</dt>
+          <dd><span lang="fr">Déployer les services en conteneurs et les suivre.</span><span lang="en">Deploy services in containers and keep track of them.</span></dd>
+        </div>
+        <div>
+          <dt>Wireshark</dt>
+          <dd><span lang="fr">Analyser le trafic réseau et repérer les flux en clair.</span><span lang="en">Analyse network traffic and spot unencrypted flows.</span></dd>
+        </div>
+      </dl>
+      <p class="tools-note" lang="fr">Le choix des outils dépend du contexte, des moyens de l’équipe et du périmètre autorisé.</p>
+      <p class="tools-note" lang="en">The choice of tools depends on the context, the team’s resources and the authorised scope.</p>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact" aria-labelledby="method-contact-title">
+      <p class="eyebrow"><span class="slash" aria-hidden="true">//&nbsp;</span>Contact</p>
+      <h2 class="section-title method-contact-title" id="method-contact-title"><span lang="fr">Un projet à sécuriser&nbsp;?</span><span lang="en">A project to secure?</span></h2>
+
+      <a class="contact-mail" href="mailto:sabdoullatif51@gmail.com">sabdoullatif51<wbr>@gmail.com</a>
+
+      <div class="hero-actions">
+        <a class="btn btn-outline" href="index.html#work"><span lang="fr">Voir mes travaux</span><span lang="en">See my work</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="footer-inner">
+      <p class="footer-name"><span class="logo-mark">ASL</span> Ahmad Abdoul Latif SAWADOGO</p>
+      <p>Ouagadougou · BF</p>
+      <p><span lang="fr">Mis à jour en décembre 2026</span><span lang="en">Updated in December 2026</span></p>
+      <p><a class="text-link" href="#top"><span lang="fr">Retour en haut</span><span lang="en">Back to top</span></a></p>
+    </div>
+  </footer>
+</body>
+</html>

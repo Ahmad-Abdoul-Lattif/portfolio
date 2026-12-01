@@ -991,3 +991,210 @@ html[lang="en"] .lang-code[data-code="en"] { background: var(--accent); color: v
   .site-header, .marquee, .hero-actions, .contact-cv { display: none !important; }
   .project::details-content { block-size: auto !important; content-visibility: visible !important; }
 }
+
+/* ==========================================================================
+   Page Méthode (methode.html) et garde-fous responsive
+   ========================================================================== */
+
+/* Les enfants de grille peuvent rétrécir : aucun débordement horizontal à 360 px */
+.hero-inner > *, .profile-grid > *, .stats > *, .p-body > *, .others-list li > *,
+.timeline > li > *, .award > *, .skills > div > *, .edu-grid > *, .ledger > li > *,
+.contact-grid > *, .contact-list > div > *,
+.phase-grid > *, .case-grid > *, .check-grid > * { min-width: 0; }
+
+/* Variante foncée de l'accent, pour le texte sur fond clair (contraste AA) */
+:root {
+  --light-bg: #f4f5f7;
+  --light-ink: #15151a;
+  --light-ink-2: #45454f;
+  --light-line: #d9dade;
+  --accent-ink: color-mix(in srgb, var(--accent) 62%, #000);
+  --term-bg: #050507;
+  --term-green: #5ee38a;
+}
+
+/* ---------- Hero de page ---------- */
+
+.page-hero-inner {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding: clamp(3.5rem, 9vw, 7rem) var(--gutter) clamp(3.5rem, 8vw, 6rem);
+}
+.eyebrow {
+  font: 500 .8rem/1.3 var(--f-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.page-title {
+  margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  max-width: 16ch;
+  font-family: var(--f-head);
+  font-weight: 400;
+  font-size: clamp(1.75rem, .6rem + 5.2vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.page-lede {
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  max-width: 58ch;
+  color: var(--ink-2);
+  font-size: clamp(1.05rem, .95rem + .4vw, 1.25rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-hero-inner > * { animation: rise-in .9s var(--ease) both; }
+  .page-hero-inner > :nth-child(2) { animation-delay: .12s; }
+  .page-hero-inner > :nth-child(n+3) { animation-delay: .25s; }
+}
+
+.section-note {
+  margin: calc(-1 * clamp(1.25rem, 3vw, 2.25rem)) 0 clamp(2rem, 4vw, 2.75rem);
+  font: 500 .78rem/1.5 var(--f-mono);
+  color: var(--ink-2);
+}
+
+/* ---------- Les 6 phases ---------- */
+
+.phase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+.phase-card {
+  display: grid;
+  align-content: start;
+  gap: .9rem;
+  padding: clamp(1.4rem, 2.5vw, 1.9rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  transition: border-color .3s, transform .4s var(--ease), background-color .3s;
+}
+.phase-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 40%, transparent); border-top-color: var(--accent); }
+.phase-num {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 400 1.05rem/1 var(--f-head);
+}
+.phase-title {
+  font: 400 clamp(1.1rem, .95rem + .6vw, 1.4rem)/1.15 var(--f-head);
+  text-transform: uppercase;
+}
+.phase-card p { color: var(--ink-2); }
+
+/* ---------- Cas illustratifs ---------- */
+
+.case-grid { display: grid; gap: clamp(1.25rem, 3vw, 2rem); }
+.case-card { display: grid; align-content: start; gap: 1rem; }
+.case-title {
+  font: 400 clamp(1.1rem, .95rem + .7vw, 1.5rem)/1.15 var(--f-head);
+  text-transform: uppercase;
+}
+.terminal {
+  background: var(--term-bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px -30px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  padding: .65rem .9rem;
+  background: #16161b;
+  border-bottom: 1px solid var(--line);
+}
+.terminal-dots { display: inline-flex; gap: .4rem; }
+.terminal-dots span {
+  width: .7rem;
+  height: .7rem;
+  border-radius: 50%;
+  background: #3a3a42;
+}
+.terminal-dots span:first-child { background: var(--accent); }
+.terminal-name { font: 500 .75rem/1 var(--f-mono); color: var(--ink-2); letter-spacing: .04em; }
+.terminal-body {
+  margin: 0;
+  padding: 1.1rem 1.1rem 1.25rem;
+  font: 400 .84rem/1.7 var(--f-mono);
+  color: var(--term-green);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.terminal-body code { font: inherit; }
+.t-prompt { color: var(--ink-2); }
+.t-comment { color: #9a978f; }
+
+@media (min-width: 60rem) {
+  .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Bande claire : points de contrôle ---------- */
+
+.light-band {
+  margin-top: clamp(4.5rem, 10vw, 8rem);
+  background: var(--light-bg);
+  color: var(--light-ink);
+}
+.light-band ::selection { background: var(--accent-ink); color: #fff; }
+.light-band :focus-visible { outline-color: var(--accent-ink); }
+.light-inner { padding-bottom: clamp(4.5rem, 10vw, 7rem); }
+.light-band .section-title { margin-bottom: .75rem; color: var(--light-ink); }
+.light-band .slash { color: var(--accent-ink); }
+.light-sub {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.1rem, 1rem + .5vw, 1.4rem);
+  color: var(--light-ink-2);
+}
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
+  gap: 1rem;
+}
+.check-card {
+  display: grid;
+  align-content: start;
+  gap: .7rem;
+  padding: 1.35rem 1.35rem 1.5rem;
+  background: #fff;
+  border: 1px solid var(--light-line);
+  border-left: 3px solid var(--accent);
+  transition: box-shadow .3s, transform .4s var(--ease);
+}
+.check-card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -18px rgba(10, 10, 12, .35); }
+.check-tag {
+  font: 600 .7rem/1.3 var(--f-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+.check-title { font-weight: 700; font-size: 1.08rem; line-height: 1.3; color: var(--light-ink); }
+.check-fix { color: var(--light-ink-2); font-size: .98rem; }
+.check-fix-label { font-weight: 700; color: var(--light-ink); }
+
+/* ---------- Outils ---------- */
+
+.tools-note {
+  margin-top: 1.5rem;
+  max-width: 62ch;
+  color: var(--ink-2);
+  font-style: italic;
+}
+
+/* ---------- Contact de la page Méthode ---------- */
+
+.method-contact-title { margin: 1rem 0 0; }
+.contact .hero-actions { margin-top: clamp(2rem, 4vw, 2.75rem); }
+
+@media print {
+  .light-band { background: #fff; }
+}
