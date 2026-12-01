@@ -1,726 +1,645 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Ahmad Abdoul Latif SAWADOGO — Ingénieur Réseaux & Systèmes | Cybersécurité & Administration Système"/>
-  <title>Ahmad A.L. SAWADOGO — Ingénieur Réseaux & Sécurité SI</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-  <link rel="stylesheet" href="styles.css"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <title data-fr="Ahmad Abdoul Latif SAWADOGO · Administrateur systèmes et ingénieur en cybersécurité" data-en="Ahmad Abdoul Latif SAWADOGO · Systems administrator and cybersecurity engineer">Ahmad Abdoul Latif SAWADOGO · Administrateur systèmes et ingénieur en cybersécurité</title>
+  <meta name="description" content="Administrateur systèmes et ingénieur en cybersécurité à Ouagadougou. Je construis et je sécurise des infrastructures Linux, puis je m’assure qu’on voit ce qui s’y passe." data-fr="Administrateur systèmes et ingénieur en cybersécurité à Ouagadougou. Je construis et je sécurise des infrastructures Linux, puis je m’assure qu’on voit ce qui s’y passe." data-en="Systems administrator and cybersecurity engineer in Ouagadougou. I build and secure Linux infrastructures, then make sure you can see what happens on them.">
+  <meta name="author" content="Ahmad Abdoul Latif SAWADOGO">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0a0c">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ahmad Abdoul Latif SAWADOGO">
+  <meta property="og:title" content="Ahmad Abdoul Latif SAWADOGO · Durcir le système. Tracer chaque accès." data-fr="Ahmad Abdoul Latif SAWADOGO · Durcir le système. Tracer chaque accès." data-en="Ahmad Abdoul Latif SAWADOGO · Harden the system. Trace every access.">
+  <meta property="og:description" content="Administrateur systèmes et ingénieur en cybersécurité à Ouagadougou : durcissement Linux, identités et accès à privilèges, supervision et détection." data-fr="Administrateur systèmes et ingénieur en cybersécurité à Ouagadougou : durcissement Linux, identités et accès à privilèges, supervision et détection." data-en="Systems administrator and cybersecurity engineer in Ouagadougou: Linux hardening, identities and privileged access, monitoring and detection.">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0c'/%3E%3Crect x='5' y='5' width='22' height='22' rx='3' fill='%23ff5b1f'/%3E%3Cpath d='M11 22l4.2-12h1.6L21 22h-2.6l-.9-2.8h-3.1l-.9 2.8zm4.1-5h1.8L16 14.2z' fill='%230a0a0c'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="styles.css?v=2026-12b">
+  <script src="script.js?v=2026-12b" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
 
-<!-- ══════════════════════ NAV ══════════════════════ -->
-<nav id="nav">
-  <div class="nav-wrap">
-    <div class="nav-logo">
-      <div class="logo-mark">ALS</div>
-      <div class="logo-text">
-        <span class="logo-name">Ahmad A.L. Sawadogo</span>
-        <span class="logo-role">Ingénieur Réseaux & Sécurité SI</span>
+  <header class="site-header">
+    <div class="bar">
+      <a class="logo" href="#top"><span class="logo-mark">ASL</span> <span class="logo-name">Sawadogo</span></a>
+
+      <nav class="nav" aria-label="Navigation principale" data-aria-fr="Navigation principale" data-aria-en="Main navigation">
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list">
+          <span class="menu-icon" aria-hidden="true"></span>
+          <span lang="fr">Menu</span><span lang="en">Menu</span>
+        </button>
+        <ul class="nav-list" id="nav-list">
+          <li><a href="#profile"><span lang="fr">Profil</span><span lang="en">Profile</span></a></li>
+          <li><a href="#work"><span lang="fr">Travaux</span><span lang="en">Work</span></a></li>
+          <li><a href="#experience"><span lang="fr">Parcours</span><span lang="en">Experience</span></a></li>
+          <li><a href="#skills"><span lang="fr">Compétences</span><span lang="en">Skills</span></a></li>
+          <li><a href="#contact"><span lang="fr">Contact</span><span lang="en">Contact</span></a></li>
+          <li class="nav-cv-item"><a class="nav-cv" href="https://github.com/Ahmad-Abdoul-Lattif/Mon-CV/raw/master/CV_Ahmad_Sawadogo.pdf" target="_blank" rel="noopener noreferrer"><span lang="fr">Télécharger le CV</span><span lang="en">Download résumé</span></a></li>
+        </ul>
+      </nav>
+
+      <button class="lang-pill" type="button" id="lang-btn">
+        <span class="sr-only" lang="fr">Changer de langue : </span><span class="sr-only" lang="en">Change language: </span>
+        <span class="lang-code" data-code="fr">FR</span><span class="lang-code" data-code="en">EN</span>
+      </button>
+
+      <a class="btn btn-cv" href="https://github.com/Ahmad-Abdoul-Lattif/Mon-CV/raw/master/CV_Ahmad_Sawadogo.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <p class="pill"><span lang="fr">Admin systèmes · Sécurité des SI · SOC</span><span lang="en">Sysadmin · Information security · SOC</span></p>
+
+          <h1 class="hero-title" id="hero-title">
+            <span lang="fr"><span class="line">Durcir le <span class="glow">système</span>.</span> <span class="line">Tracer chaque <span class="glow">accès</span>.</span></span>
+            <span lang="en"><span class="line">Harden the <span class="glow">system</span>.</span> <span class="line">Trace every <span class="glow">access</span>.</span></span>
+          </h1>
+
+          <p class="tagline"><span lang="fr">Systèmes tenus. Accès tracés. Alertes qui servent.</span><span lang="en">Systems held. Access traced. Alerts that matter.</span></p>
+
+          <p class="intro" lang="fr">Je suis Ahmad Abdoul Latif SAWADOGO, administrateur systèmes et ingénieur en cybersécurité à Ouagadougou, au Burkina Faso. Je travaille aujourd’hui sur un projet de SOC mutualisé.</p>
+          <p class="intro" lang="en">I am Ahmad Abdoul Latif SAWADOGO, a systems administrator and cybersecurity engineer in Ouagadougou, Burkina Faso. I currently work on a shared SOC project.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work"><span lang="fr">Voir les travaux</span><span lang="en">See my work</span></a>
+            <a class="btn btn-outline" href="#contact"><span lang="fr">Me contacter</span><span lang="en">Contact me</span></a>
+          </div>
+
+          <p class="clock">
+            <span class="clock-dot" aria-hidden="true"></span>
+            <span lang="fr">Ouagadougou, heure locale</span><span lang="en">Ouagadougou, local time</span>
+            <time id="clock" class="clock-time" datetime="">--:--:--</time>
+            <span class="clock-zone">GMT</span>
+          </p>
+        </div>
+
+        <figure class="portrait" id="portrait">
+          <div class="portrait-frame">
+            <img src="images/profil.jpg" width="1254" height="1254" alt="Portrait d’Ahmad Abdoul Latif SAWADOGO" data-alt-fr="Portrait d’Ahmad Abdoul Latif SAWADOGO" data-alt-en="Portrait of Ahmad Abdoul Latif SAWADOGO" decoding="async" fetchpriority="high">
+          </div>
+          <figcaption class="portrait-tag">Ouagadougou · BF</figcaption>
+        </figure>
       </div>
-    </div>
-    <div class="nav-links" id="navLinks">
-      <button class="nl active" data-s="about">À propos</button>
-      <button class="nl" data-s="education">Formation</button>
-      <button class="nl" data-s="experience">Expérience</button>
-      <button class="nl" data-s="projects">Projets</button>
-      <button class="nl" data-s="skills">Compétences</button>
-      <button class="nl" data-s="certifications">Certifications</button>
-    </div>
-    <div class="nav-actions">
-      <button class="btn-cv" onclick="downloadCV()"><i class="fas fa-download"></i> CV</button>
-      <a class="btn-icon" href="mailto:sabdoullatif51@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-      <a class="btn-icon" href="https://github.com/Ahmad-Abdoul-Lattif" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
-    </div>
-  </div>
-</nav>
+    </section>
 
-<!-- ══════════════════════ HERO ══════════════════════ -->
-<section class="hero">
-  <div class="hero-bg">
-    <div class="grid-overlay"></div>
-    <div class="blob b1"></div>
-    <div class="blob b2"></div>
-  </div>
-
-  <div class="hero-wrap">
-    <div class="avatar-wrap">
-      <div class="avatar-ring"></div>
-      <div class="avatar-img">
-        <img src="images/profil.jpg" alt="Ahmad Abdoul Latif SAWADOGO"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
-        <div class="avatar-fallback"><i class="fas fa-user-shield"></i></div>
-      </div>
-    </div>
-
-    <div class="hero-badge"><span class="dot"></span> Disponible — Poste Junior</div>
-
-    <h1>Ahmad Abdoul Latif<br><span class="name-accent">SAWADOGO</span></h1>
-
-    <p class="hero-title">Ingénieur Réseaux & Systèmes<br><span>Cybersécurité · Administration Système · Zero Trust</span></p>
-
-    <div class="hero-tags">
-      <span><i class="fab fa-linux"></i> Linux</span>
-      <span><i class="fas fa-shield-alt"></i> WAF · IDS/SIEM</span>
-      <span><i class="fas fa-cubes"></i> Docker</span>
-      <span><i class="fas fa-key"></i> Zero Trust</span>
-      <span><i class="fas fa-network-wired"></i> Cisco</span>
-    </div>
-
-    <div class="hero-contacts">
-      <a href="tel:+22663472469" class="hc"><i class="fas fa-phone"></i>+226 63-47-24-69</a>
-      <a href="mailto:sabdoullatif51@gmail.com" class="hc"><i class="fas fa-envelope"></i>sabdoullatif51@gmail.com</a>
-      <span class="hc"><i class="fas fa-map-marker-alt"></i>Ouagadougou, Burkina Faso</span>
-      <a href="https://www.linkedin.com/in/sawadogo-ahmad-abdoul-latif-b19a71291" target="_blank" class="hc"><i class="fab fa-linkedin"></i>LinkedIn</a>
-      <a href="https://ahmad-abdoul-lattif.github.io/portfolio/" target="_blank" class="hc"><i class="fas fa-globe"></i>Portfolio</a>
-    </div>
-
-    <div class="hero-btns">
-      <button class="btn-primary" onclick="downloadCV()"><i class="fas fa-download"></i> Télécharger le CV</button>
-      <button class="btn-ghost" onclick="go('projects')"><i class="fas fa-code-branch"></i> Voir mes projets</button>
-    </div>
-
-    <div class="terminal-card">
-      <div class="term-bar">
-        <span class="td r"></span><span class="td y"></span><span class="td g"></span>
-        <span class="term-title">ahmad@infra:~$</span>
-      </div>
-      <div class="term-body">
-        <p><span class="t-cmd">$ whoami</span></p>
-        <p class="t-out">Ingénieur Réseaux & Sécurité SI</p>
-        <p><span class="t-cmd">$ ls skills/</span></p>
-        <p class="t-out">wazuh/ teleport/ freeipa/ docker/ nginx-waf/</p>
-        <p><span class="t-cmd">$ cat status.txt</span></p>
-        <p class="t-out t-green">▶ Open to work — Junior Position</p>
-        <p class="t-cursor">█</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════ SECTIONS ══════════════════════ -->
-<div class="main-wrap">
-
-  <!-- ─── À PROPOS ─── -->
-  <section id="about" class="sec active">
-    <div class="sec-head"><span class="sec-num">01</span><h2>À Propos</h2></div>
-
-    <div class="about-layout">
-      <div class="about-text">
-        <p class="about-lead">Ingénieur en réseaux informatiques et télécommunications, actuellement en Master Sécurité Informatique à l'IBAM de Ouagadougou.</p>
-        <p>Passionné par l'administration système et la cybersécurité, j'ai acquis une expérience solide à travers le déploiement d'infrastructures complètes multi-services en environnement Linux. Je maîtrise les architectures Zero Trust, la gestion centralisée des identités (FreeIPA, LDAP), la conteneurisation Docker et les outils SIEM/IDS modernes dont <strong>Wazuh</strong>.</p>
-        <p>Titulaire du Google Cybersecurity Certificate et du CCEP, je cherche à intégrer une équipe technique exigeante pour contribuer à la sécurisation des systèmes d'information.</p>
-        <div class="about-info">
-          <div class="ai-item"><i class="fas fa-birthday-cake"></i><span>19 septembre 2002 · Kaya, Burkina Faso</span></div>
-          <div class="ai-item"><i class="fas fa-map-marker-alt"></i><span>Ouagadougou, Somgandé</span></div>
-          <div class="ai-item"><i class="fas fa-language"></i><span>Français · Anglais (B2) · Mooré</span></div>
-          <div class="ai-item"><i class="fas fa-heart"></i><span>Lecture · Sport · Nouvelles technologies</span></div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Linux</span><span class="sep">◆</span><span>Zero Trust</span><span class="sep">◆</span><span>FreeIPA</span><span class="sep">◆</span><span>Kerberos</span><span class="sep">◆</span><span>Teleport</span><span class="sep">◆</span><span>ModSecurity</span><span class="sep">◆</span><span>pfSense</span><span class="sep">◆</span><span>Wazuh</span><span class="sep">◆</span><span>SOC</span><span class="sep">◆</span><span>Docker</span><span class="sep">◆</span><span>LPWAN</span><span class="sep">◆</span>
+        </div>
+        <div class="marquee-group">
+          <span>Linux</span><span class="sep">◆</span><span>Zero Trust</span><span class="sep">◆</span><span>FreeIPA</span><span class="sep">◆</span><span>Kerberos</span><span class="sep">◆</span><span>Teleport</span><span class="sep">◆</span><span>ModSecurity</span><span class="sep">◆</span><span>pfSense</span><span class="sep">◆</span><span>Wazuh</span><span class="sep">◆</span><span>SOC</span><span class="sep">◆</span><span>Docker</span><span class="sep">◆</span><span>LPWAN</span><span class="sep">◆</span>
         </div>
       </div>
-
-      <div class="about-cards">
-        <div class="ac-card"><div class="ac-icon"><i class="fas fa-shield-virus"></i></div><h4>Sécurité Offensive</h4><p>Pentest, hacking éthique, audit, WAF, IDS/SIEM Wazuh</p></div>
-        <div class="ac-card"><div class="ac-icon"><i class="fas fa-server"></i></div><h4>Admin Systèmes</h4><p>Linux Ubuntu Server, Windows Server, LVM, SSH hardening</p></div>
-        <div class="ac-card"><div class="ac-icon"><i class="fas fa-key"></i></div><h4>Zero Trust / IAM</h4><p>Teleport, FreeIPA, OpenLDAP, Kerberos, MFA</p></div>
-        <div class="ac-card"><div class="ac-icon"><i class="fas fa-cubes"></i></div><h4>Conteneurisation</h4><p>Docker, Docker Compose, Portainer, déploiement multi-services</p></div>
-      </div>
     </div>
-  </section>
 
-  <!-- ─── FORMATION ─── -->
-  <section id="education" class="sec">
-    <div class="sec-head"><span class="sec-num">02</span><h2>Formation Académique</h2></div>
-    <div class="timeline">
+    <!-- PROFIL -->
+    <section class="section" id="profile" aria-labelledby="profile-title">
+      <h2 class="section-title" id="profile-title"><span class="slash" aria-hidden="true">//&nbsp;</span><span lang="fr">Profil</span><span lang="en">Profile</span></h2>
 
-      <div class="tl-item tl-current">
-        <div class="tl-side"><span class="tl-yr">2026</span></div>
-        <div class="tl-dot current-dot"></div>
-        <div class="tl-card">
-          <div class="tl-chip current-chip">En cours</div>
-          <h3>Master en Sécurité Informatique</h3>
-          <div class="tl-meta"><i class="fas fa-university"></i>Institut Burkinabè des Arts et des Métiers (IBAM), Ouagadougou</div>
-          <div class="tl-meta"><i class="fas fa-calendar-alt"></i>2024 – 2026</div>
-          <p>Sécurité des systèmes d'information, cryptographie, administration systèmes avancée, analyse de vulnérabilités et gestion des risques.</p>
-        </div>
-      </div>
+      <div class="profile-grid">
+        <p class="profile-lead" lang="fr">Je construis et je sécurise des infrastructures Linux, puis je m’assure qu’on voit ce qui s’y passe.</p>
+        <p class="profile-lead" lang="en">I build and secure Linux infrastructures, then make sure you can see what happens on them.</p>
 
-      <div class="tl-item">
-        <div class="tl-side"><span class="tl-yr">2024</span></div>
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-chip">Diplômé</div>
-          <h3>Diplôme d'Ingénieur des Travaux — Réseaux Informatiques & Télécoms</h3>
-          <div class="tl-meta"><i class="fas fa-university"></i>Université Catholique Saint Joseph (UCSJ), Kaya</div>
-          <div class="tl-meta"><i class="fas fa-calendar-alt"></i>2023 – 2024</div>
-          <p>Réseaux informatiques, architecture télécoms, administration systèmes et sécurité réseau.</p>
-        </div>
-      </div>
+        <div class="profile-body">
+          <p lang="fr">J’ai terminé en novembre 2026 un master en sécurité informatique (IBAM) par un mémoire sur la détection d’anomalies dans les réseaux LPWAN. Je suis aujourd’hui ingénieur cybersécurité sur un projet de SOC mutualisé, seul en charge de la sécurité pour le moment. Je viens des réseaux et des télécoms.</p>
+          <p lang="en">In November 2026 I completed a master’s in computer security (IBAM) with a thesis on anomaly detection in LPWAN networks. I am now a cybersecurity engineer on a shared SOC project, currently the only person in charge of security. I come from networks and telecoms.</p>
 
-      <div class="tl-item">
-        <div class="tl-side"><span class="tl-yr">2023</span></div>
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-chip">Diplômé</div>
-          <h3>Diplôme de Technicien Supérieur — GEII</h3>
-          <div class="tl-meta"><i class="fas fa-university"></i>Université Catholique Saint Joseph (UCSJ), Kaya</div>
-          <div class="tl-meta"><i class="fas fa-calendar-alt"></i>2022 – 2023</div>
-          <p>Génie électrique, automatisme industriel et informatique embarquée.</p>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-side"><span class="tl-yr">2021</span></div>
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-chip">Obtenu</div>
-          <h3>Baccalauréat Série D — Mathématiques & Sciences de la Nature</h3>
-          <div class="tl-meta"><i class="fas fa-school"></i>Lycée Municipal, Boussouma</div>
-          <div class="tl-meta"><i class="fas fa-calendar-alt"></i>2020 – 2021</div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ─── EXPÉRIENCE ─── -->
-  <section id="experience" class="sec">
-    <div class="sec-head"><span class="sec-num">03</span><h2>Expérience Professionnelle</h2></div>
-    <div class="timeline">
-
-      <div class="tl-item tl-featured">
-        <div class="tl-side"><span class="tl-yr">2026</span></div>
-        <div class="tl-dot featured-dot"></div>
-        <div class="tl-card">
-          <div class="tl-chip featured-chip">Stage · 2026 · TICANALYSE</div>
-          <h3>Stagiaire — Sécurité Système & Infrastructure Linux</h3>
-          <div class="tl-meta"><i class="fas fa-building"></i>TICANALYSE, Ouagadougou</div>
-          <ul class="tl-list">
-            <li>Déploiement d'une infrastructure sécurisée multi-services sur Ubuntu Server 24.04 LTS</li>
-            <li>Configuration Nginx + WAF ModSecurity avec 921 règles OWASP CRS (injections SQL bloquées)</li>
-            <li>Gestion centralisée des identités : OpenLDAP 2.6.1 + FreeIPA 4.12.2 + Kerberos</li>
-            <li>Bastion host Zero Trust : Teleport 18.7.2 avec MFA obligatoire et audit de sessions</li>
-            <li>Services collaboratifs conteneurisés : Rocket.Chat (E2EE), Nextcloud 33.0.1</li>
-            <li>Monitoring multi-serveurs : Portainer CE, Beszel 0.18.6, Uptime Kuma 2.2.1</li>
-            <li>SSH hardening RSA 4096, gestion LVM, extension de partition sans interruption</li>
+          <h3 class="label"><span lang="fr">Ce que je fais</span><span lang="en">What I do</span></h3>
+          <ul class="diamond-list" lang="fr">
+            <li>Administration et durcissement de serveurs Linux</li>
+            <li>Identités et accès à privilèges (LDAP, FreeIPA, Kerberos, Teleport)</li>
+            <li>Protection applicative et périmètre (WAF ModSecurity, pfSense)</li>
+            <li>Supervision et détection (Wazuh, Grafana, Uptime Kuma)</li>
+            <li>Conteneurs et déploiement (Docker)</li>
           </ul>
-          <div class="tl-tags">
-            <span>Linux Ubuntu 24.04</span><span>Nginx WAF</span><span>FreeIPA</span><span>OpenLDAP</span>
-            <span>Teleport</span><span>Docker</span><span>Nextcloud</span><span>pfSense</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="tl-item tl-featured">
-        <div class="tl-side"><span class="tl-yr">2025</span></div>
-        <div class="tl-dot featured-dot"></div>
-        <div class="tl-card">
-          <div class="tl-chip featured-chip">Stage · 3 mois · Sahelys</div>
-          <h3>Stagiaire — Développement Web</h3>
-          <div class="tl-meta"><i class="fas fa-building"></i>Sahelys, Ouagadougou</div>
-          <ul class="tl-list">
-            <li>Développement et maintenance d'applications web (front-end & back-end)</li>
-            <li>Déploiement et configuration de serveurs web</li>
-            <li>Participation aux revues de code et tests qualité</li>
+          <ul class="diamond-list" lang="en">
+            <li>Linux server administration and hardening</li>
+            <li>Identities and privileged access (LDAP, FreeIPA, Kerberos, Teleport)</li>
+            <li>Application and perimeter protection (ModSecurity WAF, pfSense)</li>
+            <li>Monitoring and detection (Wazuh, Grafana, Uptime Kuma)</li>
+            <li>Containers and deployment (Docker)</li>
           </ul>
-          <div class="tl-tags">
-            <span>HTML/CSS</span><span>JavaScript</span><span>Node.js</span><span>WordPress</span><span>Git</span>
+        </div>
+      </div>
+
+      <ul class="stats">
+        <li>
+          <span class="stat-num">921</span>
+          <span class="stat-cap"><span lang="fr">règles WAF OWASP actives</span><span lang="en">active OWASP WAF rules</span></span>
+        </li>
+        <li>
+          <span class="stat-num">3</span>
+          <span class="stat-cap"><span lang="fr">serveurs enrôlés sous FreeIPA</span><span lang="en">servers enrolled in FreeIPA</span></span>
+        </li>
+        <li>
+          <span class="stat-num">0</span>
+          <span class="stat-cap"><span lang="fr">coupure à l’extension LVM de 18 à 38&nbsp;Go</span><span lang="en">downtime while extending LVM from 18 to 38&nbsp;GB</span></span>
+        </li>
+        <li>
+          <span class="stat-num"><span lang="fr">17,50</span><span lang="en">17.50</span></span>
+          <span class="stat-cap"><span lang="fr">sur 20 au mémoire de master</span><span lang="en">out of 20 for the master’s thesis</span></span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- TRAVAUX -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <h2 class="section-title" id="work-title"><span class="slash" aria-hidden="true">//&nbsp;</span><span lang="fr">Travaux</span><span lang="en">Work</span></h2>
+
+      <div class="projects">
+
+        <details class="project" id="p-infra" open>
+          <summary>
+            <span class="p-num" aria-hidden="true">01</span>
+            <h3 class="p-title"><span lang="fr">Infrastructure Linux sécurisée et accès Zero&nbsp;Trust</span><span lang="en">Secure Linux infrastructure and Zero&nbsp;Trust access</span></h3>
+            <span class="p-meta">2026 · <span lang="fr">Terminé</span><span lang="en">Completed</span></span>
+            <span class="p-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="p-body">
+            <div class="p-block">
+              <h4 class="label"><span lang="fr">Contexte</span><span lang="en">Context</span></h4>
+              <p lang="fr">Stage de six mois chez TICANALYSE, de mars à août 2026. Ubuntu Server 24.04, deux serveurs et un pare-feu pfSense.</p>
+              <p lang="en">Six-month internship at TICANALYSE, from March to August 2026. Ubuntu Server 24.04, two servers and a pfSense firewall.</p>
+            </div>
+            <div class="p-block">
+              <h4 class="label"><span lang="fr">Ce que j’ai fait</span><span lang="en">What I did</span></h4>
+              <ul class="dash-list" lang="fr">
+                <li>Nginx avec le WAF ModSecurity et 921 règles OWASP CRS.</li>
+                <li>OpenLDAP 2.6.1 et FreeIPA 4.12.2 avec Kerberos.</li>
+                <li>Bastion Teleport 18.7.2&nbsp;: MFA TOTP obligatoire, sessions SSH enregistrées et rejouables, enrôlement par jetons temporaires.</li>
+                <li>Rocket.Chat (chiffrement de bout en bout) et Nextcloud 33.0.1 en Docker, connectés au LDAP.</li>
+                <li>Supervision avec Portainer, Beszel et Uptime Kuma.</li>
+                <li>SSH durci, clés RSA 4096.</li>
+              </ul>
+              <ul class="dash-list" lang="en">
+                <li>Nginx with the ModSecurity WAF and 921 OWASP CRS rules.</li>
+                <li>OpenLDAP 2.6.1 and FreeIPA 4.12.2 with Kerberos.</li>
+                <li>Teleport 18.7.2 bastion: mandatory TOTP MFA, recorded and replayable SSH sessions, enrolment with temporary tokens.</li>
+                <li>Rocket.Chat (end-to-end encryption) and Nextcloud 33.0.1 in Docker, connected to LDAP.</li>
+                <li>Monitoring with Portainer, Beszel and Uptime Kuma.</li>
+                <li>Hardened SSH, RSA 4096 keys.</li>
+              </ul>
+            </div>
+            <div class="p-block">
+              <h4 class="label"><span lang="fr">Résultat</span><span lang="en">Outcome</span></h4>
+              <p class="figure"><span class="figure-num">403</span>
+                <span class="figure-cap" lang="fr">pour les injections SQL de test</span><span class="figure-cap" lang="en">returned to test SQL injections</span></p>
+              <p lang="fr">Trois serveurs enrôlés. Volume LVM étendu de 18 à 38&nbsp;Go sans interruption.</p>
+              <p lang="en">Three servers enrolled. LVM volume extended from 18 to 38&nbsp;GB with no downtime.</p>
+            </div>
           </div>
-        </div>
-      </div>
+        </details>
 
-      <div class="tl-item tl-featured">
-        <div class="tl-side"><span class="tl-yr">2024</span></div>
-        <div class="tl-dot featured-dot"></div>
-        <div class="tl-card">
-          <div class="tl-chip featured-chip">Stage · 3 mois · DGSI</div>
-          <h3>Stagiaire — Réseaux Informatiques & Télécommunications</h3>
-          <div class="tl-meta"><i class="fas fa-building"></i>Direction Générale des Services Informatiques — Ministère de l'Économie, Ouagadougou</div>
-          <ul class="tl-list">
-            <li>Administration et supervision du réseau informatique ministériel (LAN/WAN)</li>
-            <li>Gestion et maintenance des équipements réseau : switches, routeurs Cisco</li>
-            <li>Configuration et diagnostic DNS, DHCP, Active Directory</li>
-            <li>Rédaction de documentations techniques et procédures d'exploitation</li>
-          </ul>
-          <div class="tl-tags">
-            <span>Cisco IOS</span><span>DNS/DHCP</span><span>Active Directory</span><span>LAN/WAN</span><span>Documentation</span>
+        <details class="project" id="p-soc">
+          <summary>
+            <span class="p-num" aria-hidden="true">02</span>
+            <h3 class="p-title"><span lang="fr">SOC mutualisé pour plusieurs entreprises</span><span lang="en">Shared SOC for several companies</span></h3>
+            <span class="p-meta">2026 · <span lang="fr">En cours</span><span lang="en">In progress</span></span>
+            <span class="p-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="p-body">
+            <div class="p-block">
+              <h4 class="label"><span lang="fr">Contexte</span><span lang="en">Context</span></h4>
+              <p lang="fr">SOC multi-tenant open source pour la surveillance de plusieurs entreprises clientes.</p>
+              <p lang="en">An open source multi-tenant SOC to monitor several client companies.</p>
+            </div>
+            <div class="p-block">
+              <h4 class="label"><span lang="fr">Ce que je fais</span><span lang="en">What I do</span></h4>
+              <p lang="fr">Ingénieur cybersécurité côté entreprise. J’étudie la preuve de concept proposée par un intégrateur externe, je la compare au plan de l’entreprise et je mène les échanges techniques.</p>
+              <p lang="en">Cybersecurity engineer on the company side. I review the proof of concept proposed by an external integrator, compare it with the company’s plan and lead the technical discussions.</p>
+            </div>
+            <div class="p-block">
+              <h4 class="label"><span lang="fr">Résultat</span><span lang="en">Outcome</span></h4>
+              <p class="figure"><span class="figure-word" lang="fr">Preuve de concept</span><span class="figure-word" lang="en">Proof of concept</span></p>
+              <p lang="fr">Le projet est en phase de preuve de concept.</p>
+              <p lang="en">The project is in its proof of concept phase.</p>
+            </div>
           </div>
-        </div>
+        </details>
+
+        <details class="project" id="p-lpwan">
+          <summary>
+            <span class="p-num" aria-hidden="true">03</span>
+            <h3 class="p-title"><span lang="fr">Détection fédérée d’anomalies en réseaux LPWAN</span><span lang="en">Federated anomaly detection in LPWAN networks</span></h3>
+            <span class="p-meta"><span lang="fr">Mémoire · Nov. 2026</span><span lang="en">Thesis · Nov. 2026</span></span>
+            <span class="p-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="p-body">
+            <div class="p-block">
+              <h4 class="label"><span lang="fr">Contexte</span><span lang="en">Context</span></h4>
+              <p lang="fr">Mémoire de master soutenu en novembre 2026, noté 17,50/20. Sujet&nbsp;: le coût de la confidentialité différentielle en contexte hétérogène.</p>
+              <p lang="en">Master’s thesis defended in November 2026, graded 17.50/20. Topic: the cost of differential privacy in a heterogeneous setting.</p>
+              <p class="small" lang="fr">Direction&nbsp;: Dr Yacouba Ouattara. Encadrement&nbsp;: Dr Yaya Traoré.</p>
+              <p class="small" lang="en">Thesis director: Dr Yacouba Ouattara. Advisor: Dr Yaya Traoré.</p>
+            </div>
+            <div class="p-block">
+              <h4 class="label"><span lang="fr">Ce que j’ai fait</span><span lang="en">What I did</span></h4>
+              <ul class="dash-list" lang="fr">
+                <li>Banc d’essai fédéré&nbsp;: 20 clients, 30 rounds, FedAvg.</li>
+                <li>Trois détecteurs&nbsp;: autoencodeur, forêt d’isolation, OC-SVM.</li>
+                <li>Plan d’expériences 3×3×3 analysé par ANOVA.</li>
+                <li>Jeu de données public Brno LoRaWAN&nbsp;: 30 terminaux, 5 variables.</li>
+              </ul>
+              <ul class="dash-list" lang="en">
+                <li>Federated testbed: 20 clients, 30 rounds, FedAvg.</li>
+                <li>Three detectors: autoencoder, isolation forest, OC-SVM.</li>
+                <li>3×3×3 experimental design analysed with ANOVA.</li>
+                <li>Public Brno LoRaWAN dataset: 30 devices, 5 variables.</li>
+              </ul>
+            </div>
+            <div class="p-block">
+              <h4 class="label"><span lang="fr">Résultat</span><span lang="en">Outcome</span></h4>
+              <div class="figure-pair">
+                <p class="figure"><span class="figure-num"><span lang="fr">0,595</span><span lang="en">0.595</span></span>
+                  <span class="figure-cap" lang="fr">AUPRC sans confidentialité différentielle</span><span class="figure-cap" lang="en">AUPRC without differential privacy</span></p>
+                <p class="figure"><span class="figure-num"><span lang="fr">0,563</span><span lang="en">0.563</span></span>
+                  <span class="figure-cap" lang="fr">AUPRC avec ε = 1</span><span class="figure-cap" lang="en">AUPRC with ε = 1</span></p>
+              </div>
+              <p lang="fr">Article soumis à AICM 2026.</p>
+              <p lang="en">Paper submitted to AICM 2026.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="project" id="p-cyberlab">
+          <summary>
+            <span class="p-num" aria-hidden="true">04</span>
+            <h3 class="p-title">CYBERLAB</h3>
+            <span class="p-meta"><span lang="fr">En cours</span><span lang="en">In progress</span></span>
+            <span class="p-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="p-body">
+            <div class="p-block">
+              <h4 class="label"><span lang="fr">Contexte</span><span lang="en">Context</span></h4>
+              <p lang="fr">Plateforme de formation pratique, de CTF et de labs de pentest pour le Burkina Faso, puis l’Afrique francophone. Ouverte dès 15 ans, avec des comptes individuels et des comptes d’organisation.</p>
+              <p lang="en">A hands-on training platform with CTFs and pentest labs, for Burkina Faso first, then French-speaking Africa. Open from age 15, with individual and organisation accounts.</p>
+            </div>
+            <div class="p-block">
+              <h4 class="label"><span lang="fr">Ce que j’ai fait</span><span lang="en">What I did</span></h4>
+              <ul class="dash-list" lang="fr">
+                <li>Comptes, tableau de bord et back-office (phases 1 à 4).</li>
+                <li>Tourne en local avec Docker et HTTPS.</li>
+                <li>Dépôt privé, projet mené seul.</li>
+              </ul>
+              <ul class="dash-list" lang="en">
+                <li>Accounts, dashboard and back office (phases 1 to 4).</li>
+                <li>Runs locally with Docker and HTTPS.</li>
+                <li>Private repository, solo project.</li>
+              </ul>
+            </div>
+            <div class="p-block">
+              <h4 class="label"><span lang="fr">Résultat</span><span lang="en">Outcome</span></h4>
+              <p class="figure"><span class="figure-num">4</span>
+                <span class="figure-cap" lang="fr">phases terminées</span><span class="figure-cap" lang="en">phases completed</span></p>
+              <p lang="fr">Arène CTF en construction.</p>
+              <p lang="en">CTF arena under construction.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="project" id="p-homelab">
+          <summary>
+            <span class="p-num" aria-hidden="true">05</span>
+            <h3 class="p-title">Homelab</h3>
+            <span class="p-meta">ESXi</span>
+            <span class="p-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="p-body">
+            <div class="p-block">
+              <h4 class="label"><span lang="fr">Contexte</span><span lang="en">Context</span></h4>
+              <p lang="fr">HP EliteDesk 800 G1 Mini sous VMware ESXi.</p>
+              <p lang="en">HP EliteDesk 800 G1 Mini running VMware ESXi.</p>
+            </div>
+            <div class="p-block">
+              <h4 class="label"><span lang="fr">Ce que j’ai fait</span><span lang="en">What I did</span></h4>
+              <p lang="fr">Machines virtuelles pfSense, Ubuntu Server et Windows.</p>
+              <p lang="en">pfSense, Ubuntu Server and Windows virtual machines.</p>
+            </div>
+            <div class="p-block">
+              <h4 class="label"><span lang="fr">Chaîne</span><span lang="en">Pipeline</span></h4>
+              <p class="chain">ChirpStack <span class="arrow" aria-hidden="true">→</span> MQTT <span class="arrow" aria-hidden="true">→</span> Node-RED <span class="arrow" aria-hidden="true">→</span> InfluxDB <span lang="fr">et</span><span lang="en">and</span> PostgreSQL <span class="arrow" aria-hidden="true">→</span> Grafana<span lang="fr">, puis Wazuh.</span><span lang="en">, then Wazuh.</span></p>
+            </div>
+          </div>
+        </details>
       </div>
 
-      <div class="tl-item">
-        <div class="tl-side"><span class="tl-yr">2023</span></div>
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-chip">Stage · 3 mois · CIMAF</div>
-          <h3>Stagiaire — Génie Électrique & Informatique Industrielle</h3>
-          <div class="tl-meta"><i class="fas fa-building"></i>CIMAF Burkina, Ouagadougou</div>
-          <ul class="tl-list">
-            <li>Maintenance préventive et corrective des équipements électriques industriels</li>
-            <li>Diagnostic et résolution de pannes sur systèmes embarqués</li>
-          </ul>
-          <div class="tl-tags"><span>Maintenance Électrique</span><span>Automatisme</span><span>Sécurité Industrielle</span></div>
+      <div class="others">
+        <h3 class="label"><span lang="fr">Autres travaux</span><span lang="en">Other work</span></h3>
+        <ul class="others-list">
+          <li>
+            <span class="o-name"><span lang="fr">Supervision réseau au ministère des Transports</span><span lang="en">Network monitoring at the Ministry of Transport</span></span>
+            <span class="o-stack">SNMP, Nagios, Grafana</span>
+            <span class="o-end">2024</span>
+          </li>
+          <li>
+            <span class="o-name"><span lang="fr">Site de la Fédération Burkinabè de Võ Việt Nam</span><span lang="en">Website of the Fédération Burkinabè de Võ Việt Nam</span></span>
+            <span class="o-stack">Angular 17, Node/Express, Prisma, MySQL</span>
+            <span class="o-end"><a href="https://fbvvn.netlify.app" target="_blank" rel="noopener noreferrer">fbvvn.netlify.app</a></span>
+          </li>
+          <li>
+            <span class="o-name">GeoMaster Quiz</span>
+            <span class="o-stack">Node/Express, MongoDB Atlas, Socket.io, Google OAuth2, Expo React Native</span>
+            <span class="o-end"><span lang="fr">195 pays, XP et badges</span><span lang="en">195 countries, XP and badges</span></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PARCOURS -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <h2 class="section-title" id="experience-title"><span class="slash" aria-hidden="true">//&nbsp;</span><span lang="fr">Parcours</span><span lang="en">Experience</span></h2>
+
+      <ol class="timeline">
+        <li>
+          <p class="t-date"><span lang="fr">Depuis fin 2026</span><span lang="en">Since late 2026</span></p>
+          <div class="t-body">
+            <h3 class="t-role"><span lang="fr">Ingénieur cybersécurité</span><span lang="en">Cybersecurity engineer</span></h3>
+            <p class="t-org"><span lang="fr">Projet de SOC mutualisé</span><span lang="en">Shared SOC project</span></p>
+            <p lang="fr">Seul en charge de la sécurité pour le moment. Je pilote la preuve de concept avec l’intégrateur.</p>
+            <p lang="en">Currently the only person in charge of security. I lead the proof of concept with the integrator.</p>
+          </div>
+        </li>
+        <li>
+          <p class="t-date"><span lang="fr">Mars à août 2026</span><span lang="en">March to August 2026</span></p>
+          <div class="t-body">
+            <h3 class="t-role"><span lang="fr">Stagiaire administration systèmes et sécurité</span><span lang="en">Systems administration and security intern</span></h3>
+            <p class="t-org">TICANALYSE</p>
+            <p><a class="text-link" href="#p-infra"><span lang="fr">Voir le projet Infrastructure Linux sécurisée</span><span lang="en">See the Secure Linux infrastructure project</span></a></p>
+          </div>
+        </li>
+        <li>
+          <p class="t-date">2025</p>
+          <div class="t-body">
+            <h3 class="t-role"><span lang="fr">Stagiaire développement web</span><span lang="en">Web development intern</span></h3>
+            <p class="t-org">Sahelys <span class="t-dur"><span lang="fr">· 3 mois</span><span lang="en">· 3 months</span></span></p>
+          </div>
+        </li>
+        <li>
+          <p class="t-date"><span lang="fr">18 mars au 17 juin 2024</span><span lang="en">18 March to 17 June 2024</span></p>
+          <div class="t-body">
+            <h3 class="t-role"><span lang="fr">Stagiaire réseaux et télécoms</span><span lang="en">Networks and telecoms intern</span></h3>
+            <p class="t-org"><span lang="fr">DSI du ministère des Transports</span><span lang="en">IT department (DSI), Ministry of Transport</span></p>
+            <ul class="dash-list" lang="fr">
+              <li>Support utilisateurs&nbsp;: postes qui ne démarrent pas, accès réseau, comptes.</li>
+              <li>Maintenance réseau.</li>
+              <li>Supervision SNMP, Nagios et Grafana.</li>
+              <li>Appui au raccordement de sites RESINA.</li>
+              <li>Documentation.</li>
+            </ul>
+            <ul class="dash-list" lang="en">
+              <li>User support: computers that would not boot, network access, accounts.</li>
+              <li>Network maintenance.</li>
+              <li>SNMP, Nagios and Grafana monitoring.</li>
+              <li>Support for connecting RESINA sites.</li>
+              <li>Documentation.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <p class="t-date"><span lang="fr">Avril à juillet 2023</span><span lang="en">April to July 2023</span></p>
+          <div class="t-body">
+            <h3 class="t-role"><span lang="fr">Stagiaire maintenance électrique</span><span lang="en">Electrical maintenance intern</span></h3>
+            <p class="t-org">CIMAF Burkina</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- DISTINCTIONS -->
+    <section class="section" id="awards" aria-labelledby="awards-title" data-nav="experience">
+      <h2 class="section-title" id="awards-title"><span class="slash" aria-hidden="true">//&nbsp;</span><span lang="fr">Distinctions</span><span lang="en">Awards</span></h2>
+
+      <ol class="award-list">
+        <li class="award">
+          <p class="award-year">2026</p>
+          <div class="award-body">
+            <h3 class="award-title">Best Ethical Hacker</h3>
+            <p lang="fr">Semaine du Numérique du Burkina 2026. Finale Faso Yĩngre, compétition Mission Tuma Faso, MERRADIS Academy.</p>
+            <p lang="en">Semaine du Numérique du Burkina 2026. Faso Yĩngre final, Mission Tuma Faso competition, MERRADIS Academy.</p>
+            <p class="award-team" lang="fr">Équipe Black Shade X, avec Ouseipha Tiendrebeogo.</p>
+            <p class="award-team" lang="en">Team Black Shade X, with Ouseipha Tiendrebeogo.</p>
+          </div>
+        </li>
+        <li class="award">
+          <p class="award-year">2025</p>
+          <div class="award-body">
+            <h3 class="award-title"><span lang="fr">Vice-champion</span><span lang="en">Runner-up</span></h3>
+            <p lang="fr">Hackathon de hacking éthique, Semaine Nationale du Numérique 2025.</p>
+            <p lang="en">Ethical hacking hackathon, Semaine Nationale du Numérique 2025.</p>
+            <p class="award-team" lang="fr">Équipe Black Shade X.</p>
+            <p class="award-team" lang="en">Team Black Shade X.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- COMPÉTENCES -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <h2 class="section-title" id="skills-title"><span class="slash" aria-hidden="true">//&nbsp;</span><span lang="fr">Compétences</span><span lang="en">Skills</span></h2>
+
+      <dl class="skills">
+        <div>
+          <dt><span lang="fr">Systèmes</span><span lang="en">Systems</span></dt>
+          <dd><span lang="fr">Ubuntu Server, Debian, Windows Server, LVM, VMware ESXi, durcissement SSH, scripts shell.</span><span lang="en">Ubuntu Server, Debian, Windows Server, LVM, VMware ESXi, SSH hardening, shell scripting.</span></dd>
+        </div>
+        <div>
+          <dt><span lang="fr">Identité et accès</span><span lang="en">Identity and access</span></dt>
+          <dd><span lang="fr">FreeIPA, OpenLDAP, Kerberos, SSSD, Active Directory, Teleport, MFA TOTP.</span><span lang="en">FreeIPA, OpenLDAP, Kerberos, SSSD, Active Directory, Teleport, TOTP MFA.</span></dd>
+        </div>
+        <div>
+          <dt><span lang="fr">Réseau et périmètre</span><span lang="en">Network and perimeter</span></dt>
+          <dd>pfSense, Nginx, ModSecurity (OWASP CRS), TLS, VLAN, VPN, Cisco IOS, GNS3, Wireshark.</dd>
+        </div>
+        <div>
+          <dt><span lang="fr">Détection et supervision</span><span lang="en">Detection and monitoring</span></dt>
+          <dd>Wazuh, Beszel, Uptime Kuma, Nagios, Grafana, SNMP.</dd>
+        </div>
+        <div>
+          <dt><span lang="fr">Conteneurs</span><span lang="en">Containers</span></dt>
+          <dd>Docker, Docker Compose, Portainer.</dd>
+        </div>
+        <div>
+          <dt><span lang="fr">Sécurité offensive</span><span lang="en">Offensive security</span></dt>
+          <dd>Kali Linux, Nmap, Metasploit, Burp Suite, CTF.</dd>
+        </div>
+        <div>
+          <dt><span lang="fr">Développement</span><span lang="en">Development</span></dt>
+          <dd>Python, Node.js, Angular, Prisma, MySQL, PostgreSQL, MongoDB.</dd>
+        </div>
+        <div>
+          <dt><span lang="fr">Langues</span><span lang="en">Languages</span></dt>
+          <dd><span lang="fr">Français, anglais (B2), mooré.</span><span lang="en">French, English (B2), Mooré.</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- FORMATION -->
+    <section class="section" id="education" aria-labelledby="education-title" data-nav="skills">
+      <h2 class="section-title" id="education-title"><span class="slash" aria-hidden="true">//&nbsp;</span><span lang="fr">Formation</span><span lang="en">Education</span></h2>
+
+      <div class="edu-grid">
+        <div>
+          <h3 class="label"><span lang="fr">Diplômes</span><span lang="en">Degrees</span></h3>
+          <ol class="ledger">
+            <li>
+              <p class="l-date">2024-2026</p>
+              <div>
+                <p class="l-title"><span lang="fr">Master en sécurité informatique (M2SI)</span><span lang="en">Master’s in computer security (M2SI)</span></p>
+                <p class="l-org">IBAM, Université Joseph KI-ZERBO</p>
+              </div>
+            </li>
+            <li>
+              <p class="l-date">2023-2024</p>
+              <div>
+                <p class="l-title"><span lang="fr">Licence professionnelle (ingénieur des travaux) en génie électrique et informatique industrielle, option réseaux informatiques et télécommunications</span><span lang="en">Professional bachelor’s degree (ingénieur des travaux) in electrical engineering and industrial computing, computer networks and telecommunications track</span></p>
+                <p class="l-org">UCSJ Kaya</p>
+                <p class="l-note"><span lang="fr">Première promotion de l’option, major.</span><span lang="en">First class of the track, top of the class.</span></p>
+              </div>
+            </li>
+            <li>
+              <p class="l-date">2022-2023</p>
+              <div>
+                <p class="l-title"><span lang="fr">DTS génie électrique et informatique industrielle</span><span lang="en">DTS (higher technician diploma) in electrical engineering and industrial computing</span></p>
+                <p class="l-org">UCSJ Kaya</p>
+              </div>
+            </li>
+            <li>
+              <p class="l-date">2021</p>
+              <div>
+                <p class="l-title"><span lang="fr">Baccalauréat série D</span><span lang="en">Baccalaureate, series D</span></p>
+                <p class="l-org">Boussouma</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div>
+          <h3 class="label">Certifications</h3>
+          <ol class="ledger">
+            <li>
+              <p class="l-date"><span lang="fr">Nov. 2026</span><span lang="en">Nov. 2026</span></p>
+              <div>
+                <p class="l-title"><span lang="fr">AFP-PE Pentester / Ethical Hacker, niveau Foundation, 90&nbsp;%</span><span lang="en">AFP-PE Pentester / Ethical Hacker, Foundation level, 90%</span></p>
+                <p class="l-org"><span lang="fr">ACRC, via le Programme d’Excellence en Cybersécurité APSI-NE</span><span lang="en">ACRC, through the APSI-NE Cybersecurity Excellence Programme</span></p>
+              </div>
+            </li>
+            <li>
+              <p class="l-date"><span lang="fr">Août 2026</span><span lang="en">Aug. 2026</span></p>
+              <div>
+                <p class="l-title"><span lang="fr">Analyste junior en cybersécurité</span><span lang="en">Junior cybersecurity analyst</span></p>
+                <p class="l-org">FORCE-N</p>
+              </div>
+            </li>
+            <li>
+              <p class="l-date"><span lang="fr">Févr. 2026</span><span lang="en">Feb. 2026</span></p>
+              <div>
+                <p class="l-title"><span lang="fr">Cybersécurité offensive et hacking éthique</span><span lang="en">Offensive cybersecurity and ethical hacking</span></p>
+                <p class="l-org">Udemy</p>
+              </div>
+            </li>
+            <li>
+              <p class="l-date"><span lang="fr">Déc. 2025</span><span lang="en">Dec. 2025</span></p>
+              <div>
+                <p class="l-title"><span lang="fr">CCEP Certified Cybersecurity Educator Professional et Certified Phishing Prevention Specialist</span><span lang="en">CCEP Certified Cybersecurity Educator Professional and Certified Phishing Prevention Specialist</span></p>
+                <p class="l-org">Red Team Leaders</p>
+              </div>
+            </li>
+            <li>
+              <p class="l-date"><span lang="fr">Oct. 2025</span><span lang="en">Oct. 2025</span></p>
+              <div>
+                <p class="l-title"><span lang="fr">Ethical Hacking et cybersécurité, session 2025</span><span lang="en">Ethical Hacking and cybersecurity, 2025 session</span></p>
+                <p class="l-org">GO AI Academy</p>
+              </div>
+            </li>
+            <li>
+              <p class="l-date"><span lang="fr">Sept. 2025</span><span lang="en">Sept. 2025</span></p>
+              <div>
+                <p class="l-title">Google Cybersecurity Certificate</p>
+                <p class="l-org">Google</p>
+              </div>
+            </li>
+            <li>
+              <p class="l-date"><span lang="fr">Août 2025</span><span lang="en">Aug. 2025</span></p>
+              <div>
+                <p class="l-title"><span lang="fr">Blue Team analyste SOC, méthodologies de pentest, analyse de malware 1 et 2, introduction à la cybersécurité Cisco</span><span lang="en">Blue Team SOC analyst, pentest methodologies, malware analysis 1 and 2, introduction to Cisco cybersecurity</span></p>
+                <p class="l-org">Alphorm</p>
+              </div>
+            </li>
+            <li>
+              <p class="l-date"><span lang="fr">Juil. 2025</span><span lang="en">July 2025</span></p>
+              <div>
+                <p class="l-title">Foundations of Project Management</p>
+                <p class="l-org">Google</p>
+              </div>
+            </li>
+          </ol>
+          <p class="also" lang="fr"><span class="also-label">Également&nbsp;:</span> développement web full stack (Institut WISE, janvier à juin 2025), Orange Digital Center 2024, anglais intensif 2024, OpenClassrooms.</p>
+          <p class="also" lang="en"><span class="also-label">Also:</span> full stack web development (Institut WISE, January to June 2025), Orange Digital Center 2024, intensive English 2024, OpenClassrooms.</p>
         </div>
       </div>
+    </section>
 
+    <!-- CONTACT -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <h2 class="section-title" id="contact-title"><span class="slash" aria-hidden="true">//&nbsp;</span>Contact</h2>
+
+      <p class="contact-lead" lang="fr">Pour un poste, une mission, un projet ou une question technique, le plus simple est l’e-mail.</p>
+      <p class="contact-lead" lang="en">For a job, an assignment, a project or a technical question, email is the simplest way.</p>
+
+      <a class="contact-mail" href="mailto:sabdoullatif51@gmail.com">sabdoullatif51<wbr>@gmail.com</a>
+
+      <div class="contact-grid">
+        <dl class="contact-list">
+          <div>
+            <dt><span lang="fr">Téléphone</span><span lang="en">Phone</span></dt>
+            <dd><a href="tel:+22663472469">+226&nbsp;63&nbsp;47&nbsp;24&nbsp;69</a></dd>
+          </div>
+          <div>
+            <dt>LinkedIn</dt>
+            <dd><a href="https://www.linkedin.com/in/sawadogo-ahmad-abdoul-latif-b19a71291" target="_blank" rel="noopener noreferrer">sawadogo-ahmad-abdoul-latif</a></dd>
+          </div>
+          <div>
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/Ahmad-Abdoul-Lattif" target="_blank" rel="noopener noreferrer">Ahmad-Abdoul-Lattif</a></dd>
+          </div>
+          <div>
+            <dt>X</dt>
+            <dd><a href="https://x.com/SawadogoAhmadA2" target="_blank" rel="noopener noreferrer">@SawadogoAhmadA2</a></dd>
+          </div>
+        </dl>
+        <div class="contact-cv">
+          <a class="btn btn-primary btn-large" href="https://github.com/Ahmad-Abdoul-Lattif/Mon-CV/raw/master/CV_Ahmad_Sawadogo.pdf" target="_blank" rel="noopener noreferrer">
+            <span lang="fr">Télécharger le CV</span><span lang="en">Download my résumé</span> <span class="btn-note">PDF</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="footer-inner">
+      <p class="footer-name"><span class="logo-mark">ASL</span> Ahmad Abdoul Latif SAWADOGO</p>
+      <p>Ouagadougou · BF</p>
+      <p><span lang="fr">Mis à jour en décembre 2026</span><span lang="en">Updated in December 2026</span></p>
+      <p><a class="text-link" href="#top"><span lang="fr">Retour en haut</span><span lang="en">Back to top</span></a></p>
     </div>
-  </section>
-
-  <!-- ─── PROJETS ─── -->
-  <section id="projects" class="sec">
-    <div class="sec-head"><span class="sec-num">04</span><h2>Projets Techniques</h2></div>
-
-    <div class="projects-grid">
-
-      <div class="proj-card proj-hero">
-        <div class="proj-header">
-          <div class="proj-icon-wrap"><i class="fas fa-shield-alt"></i></div>
-          <div class="proj-meta">
-            <span class="proj-org">TICANALYSE · Mars 2026</span>
-            <span class="proj-status done">Production</span>
-          </div>
-        </div>
-        <h3>Infrastructure Sécurisée Multi-Services</h3>
-        <p>Déploiement complet d'une infrastructure de sécurité web sur Ubuntu Server 24.04 LTS avec deux serveurs Linux et un firewall pfSense.</p>
-        <div class="proj-achievements">
-          <div class="pa"><i class="fas fa-check-circle"></i><span>Nginx + WAF ModSecurity (921 règles OWASP CRS) — injections SQL bloquées (HTTP 403)</span></div>
-          <div class="pa"><i class="fas fa-check-circle"></i><span>OpenLDAP 2.6.1 + FreeIPA 4.12.2 (Kerberos) — enrôlement de 3 serveurs</span></div>
-          <div class="pa"><i class="fas fa-check-circle"></i><span>Rocket.Chat E2EE + Nextcloud 33.0.1 avec intégration LDAP complète</span></div>
-          <div class="pa"><i class="fas fa-check-circle"></i><span>Monitoring : Portainer CE + Beszel 0.18.6 + Uptime Kuma 2.2.1</span></div>
-          <div class="pa"><i class="fas fa-check-circle"></i><span>Bastion Zero Trust Teleport 18.7.2 — MFA + audit complet des sessions SSH</span></div>
-          <div class="pa"><i class="fas fa-check-circle"></i><span>Extension LVM sans interruption de service : 18G → 38G</span></div>
-        </div>
-        <div class="proj-stack">
-          <span>Ubuntu 24.04 LTS</span><span>Nginx WAF</span><span>pfSense</span><span>FreeIPA</span>
-          <span>OpenLDAP</span><span>Teleport</span><span>Docker</span><span>Nextcloud</span><span>LVM</span>
-        </div>
-      </div>
-
-      <div class="proj-card proj-hero">
-        <div class="proj-header">
-          <div class="proj-icon-wrap"><i class="fas fa-eye"></i></div>
-          <div class="proj-meta">
-            <span class="proj-org">TICANALYSE · Avril 2026</span>
-            <span class="proj-status done">Production</span>
-          </div>
-        </div>
-        <h3>Bastion Host Zero Trust — Teleport 18.7.2</h3>
-        <p>Déploiement et configuration d'un bastion host Zero Trust pour sécuriser l'accès aux serveurs de l'infrastructure.</p>
-        <div class="proj-achievements">
-          <div class="pa"><i class="fas fa-check-circle"></i><span>Déploiement Teleport 18.7.2 CE via Docker sur Ubuntu 24.04 LTS</span></div>
-          <div class="pa"><i class="fas fa-check-circle"></i><span>Configuration du cluster bastion-latif (Auth Service + Proxy Service)</span></div>
-          <div class="pa"><i class="fas fa-check-circle"></i><span>Enrôlement des serveurs cibles via agents et tokens cryptographiques temporaires</span></div>
-          <div class="pa"><i class="fas fa-check-circle"></i><span>MFA obligatoire (TOTP) — sessions SSH rejouables et auditées</span></div>
-        </div>
-        <div class="proj-stack">
-          <span>Teleport 18.7.2</span><span>Docker</span><span>Zero Trust</span><span>MFA/TOTP</span><span>SSH Audit</span>
-        </div>
-      </div>
-
-      <div class="proj-card">
-        <div class="proj-header">
-          <div class="proj-icon-wrap"><i class="fas fa-search-plus"></i></div>
-          <div class="proj-meta">
-            <span class="proj-org">Projet personnel · 2025</span>
-            <span class="proj-status wip">En cours</span>
-          </div>
-        </div>
-        <h3>SIEM Wazuh — Détection & Réponse aux Incidents</h3>
-        <p>Déploiement et configuration de Wazuh pour la surveillance de sécurité, détection d'intrusions et réponse aux incidents.</p>
-        <div class="proj-achievements">
-          <div class="pa"><i class="fas fa-check-circle"></i><span>Déploiement Wazuh Manager + Dashboard</span></div>
-          <div class="pa"><i class="fas fa-check-circle"></i><span>Enrôlement d'agents sur serveurs Linux et Windows</span></div>
-          <div class="pa"><i class="fas fa-check-circle"></i><span>Règles de détection personnalisées et alertes</span></div>
-          <div class="pa"><i class="fas fa-check-circle"></i><span>Intégration avec l'infrastructure existante</span></div>
-        </div>
-        <div class="proj-stack">
-          <span>Wazuh</span><span>SIEM</span><span>IDS</span><span>Linux</span><span>Docker</span>
-        </div>
-      </div>
-
-      <div class="proj-card">
-        <div class="proj-header">
-          <div class="proj-icon-wrap"><i class="fas fa-network-wired"></i></div>
-          <div class="proj-meta">
-            <span class="proj-org">Stage DGSI · 2024</span>
-            <span class="proj-status done">Réalisé</span>
-          </div>
-        </div>
-        <h3>Supervision Réseau Ministériel</h3>
-        <p>Mise en place d'une solution de monitoring réseau pour surveiller en temps réel les équipements et détecter les anomalies.</p>
-        <div class="proj-achievements">
-          <div class="pa"><i class="fas fa-check-circle"></i><span>Monitoring temps réel via SNMP</span></div>
-          <div class="pa"><i class="fas fa-check-circle"></i><span>Tableaux de bord et alertes automatiques</span></div>
-          <div class="pa"><i class="fas fa-check-circle"></i><span>Historique et logs des événements</span></div>
-        </div>
-        <div class="proj-stack">
-          <span>SNMP</span><span>Nagios</span><span>Grafana</span><span>Python</span><span>Linux</span>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ─── COMPÉTENCES ─── -->
-  <section id="skills" class="sec">
-    <div class="sec-head"><span class="sec-num">05</span><h2>Compétences Techniques</h2></div>
-
-    <div class="skills-grid">
-
-      <div class="sk-card">
-        <div class="sk-head"><i class="fas fa-shield-virus"></i><h3>Cybersécurité & SIEM</h3></div>
-        <div class="sk-tags">
-          <span class="sk-tag hot">Wazuh SIEM/IDS</span>
-          <span class="sk-tag hot">WAF ModSecurity</span>
-          <span class="sk-tag">Audit de Sécurité</span>
-          <span class="sk-tag">Pentest</span>
-          <span class="sk-tag">Hacking Éthique</span>
-          <span class="sk-tag">OWASP CRS</span>
-          <span class="sk-tag">Fail2ban</span>
-          <span class="sk-tag">UFW / iptables</span>
-          <span class="sk-tag">SSH Hardening</span>
-        </div>
-        <div class="sk-tools-row">
-          <span>Kali Linux</span><span>Nmap</span><span>Wireshark</span><span>Metasploit</span><span>Burp Suite</span>
-        </div>
-      </div>
-
-      <div class="sk-card">
-        <div class="sk-head"><i class="fas fa-server"></i><h3>Admin Systèmes</h3></div>
-        <div class="sk-tags">
-          <span class="sk-tag hot">Linux Ubuntu Server 24.04</span>
-          <span class="sk-tag hot">LVM</span>
-          <span class="sk-tag">Windows Server</span>
-          <span class="sk-tag">DNS / DHCP</span>
-          <span class="sk-tag">Active Directory</span>
-          <span class="sk-tag">SSH RSA 4096</span>
-          <span class="sk-tag">Shell Scripting</span>
-        </div>
-        <div class="sk-tools-row">
-          <span>Beszel</span><span>Uptime Kuma</span><span>Portainer</span><span>VirtualBox</span>
-        </div>
-      </div>
-
-      <div class="sk-card">
-        <div class="sk-head"><i class="fas fa-key"></i><h3>Zero Trust & IAM</h3></div>
-        <div class="sk-tags">
-          <span class="sk-tag hot">Teleport 18.7.2</span>
-          <span class="sk-tag hot">FreeIPA 4.12.2</span>
-          <span class="sk-tag hot">OpenLDAP 2.6.1</span>
-          <span class="sk-tag">Kerberos</span>
-          <span class="sk-tag">SSSD</span>
-          <span class="sk-tag">MFA / TOTP</span>
-          <span class="sk-tag">LAM 9.5.1</span>
-          <span class="sk-tag">Active Directory</span>
-        </div>
-        <div class="sk-tools-row">
-          <span>JumpServer</span><span>Bastion Host</span><span>PAM</span>
-        </div>
-      </div>
-
-      <div class="sk-card">
-        <div class="sk-head"><i class="fas fa-cubes"></i><h3>Conteneurisation</h3></div>
-        <div class="sk-tags">
-          <span class="sk-tag hot">Docker</span>
-          <span class="sk-tag hot">Docker Compose</span>
-          <span class="sk-tag">Portainer CE 2.24.0</span>
-          <span class="sk-tag">Nextcloud</span>
-          <span class="sk-tag">Rocket.Chat</span>
-          <span class="sk-tag">Multi-conteneurs</span>
-        </div>
-        <div class="sk-tools-row">
-          <span>Cloud Computing</span><span>Nginx Proxy Manager</span>
-        </div>
-      </div>
-
-      <div class="sk-card">
-        <div class="sk-head"><i class="fas fa-network-wired"></i><h3>Réseaux & Sécurité Réseau</h3></div>
-        <div class="sk-tags">
-          <span class="sk-tag hot">pfSense Firewall</span>
-          <span class="sk-tag">Nginx / SSL-TLS</span>
-          <span class="sk-tag">TCP/IP</span>
-          <span class="sk-tag">VLAN</span>
-          <span class="sk-tag">VPN</span>
-          <span class="sk-tag">Cisco IOS</span>
-          <span class="sk-tag">DNS</span>
-          <span class="sk-tag">SNMP</span>
-        </div>
-        <div class="sk-tools-row">
-          <span>GNS3</span><span>Packet Tracer</span><span>Wireshark</span>
-        </div>
-      </div>
-
-      <div class="sk-card">
-        <div class="sk-head"><i class="fas fa-code"></i><h3>Développement & BDD</h3></div>
-        <div class="sk-tags">
-          <span class="sk-tag">Python</span>
-          <span class="sk-tag">Node.js</span>
-          <span class="sk-tag">Angular</span>
-          <span class="sk-tag">HTML/CSS/JS</span>
-          <span class="sk-tag">WordPress</span>
-        </div>
-        <div class="sk-tools-row">
-          <span>MariaDB</span><span>MySQL</span><span>MongoDB</span><span>Redis</span><span>PostgreSQL</span>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="lang-section">
-      <h3><i class="fas fa-language"></i> Langues</h3>
-      <div class="lang-list">
-        <div class="lang-item"><span>🇫🇷</span><div><strong>Français</strong><small>Courant</small></div></div>
-        <div class="lang-item"><span>🇬🇧</span><div><strong>Anglais</strong><small>Intermédiaire — B2</small></div></div>
-        <div class="lang-item"><span>🇧🇫</span><div><strong>Mooré</strong><small>Langue maternelle</small></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── CERTIFICATIONS ─── -->
-  <section id="certifications" class="sec">
-    <div class="sec-head"><span class="sec-num">06</span><h2>Certifications & Formations</h2></div>
-
-    <!-- Certifs majeures -->
-    <div class="cert-block">
-      <h3 class="cert-block-title"><i class="fas fa-award"></i> Certifications Majeures</h3>
-      <div class="cert-grid">
-
-        <div class="cert-card cert-highlight">
-          <div class="cert-logo-wrap google"><i class="fab fa-google"></i></div>
-          <div class="cert-body">
-            <h4>Google Cybersecurity Certificate</h4>
-            <span class="cert-by">Google · Coursera</span>
-            <span class="cert-when"><i class="fas fa-calendar-check"></i> Septembre 2025</span>
-          </div>
-          <span class="cert-badge verified"><i class="fas fa-check-circle"></i> Vérifié</span>
-        </div>
-
-        <div class="cert-card cert-highlight">
-          <div class="cert-logo-wrap redteam"><i class="fas fa-user-secret"></i></div>
-          <div class="cert-body">
-            <h4>Certified Cybersecurity Educator Professional (CCEP)</h4>
-            <span class="cert-by">Red Team Leaders</span>
-            <span class="cert-when"><i class="fas fa-calendar-check"></i> Décembre 2025</span>
-          </div>
-          <span class="cert-badge verified"><i class="fas fa-check-circle"></i> Vérifié</span>
-        </div>
-
-        <div class="cert-card">
-          <div class="cert-logo-wrap cisco"><i class="fas fa-network-wired"></i></div>
-          <div class="cert-body">
-            <h4>Introduction à la Cybersécurité</h4>
-            <span class="cert-by">CISCO Networking Academy</span>
-            <span class="cert-when"><i class="fas fa-calendar-check"></i> 2024</span>
-          </div>
-          <span class="cert-badge verified"><i class="fas fa-check-circle"></i> Vérifié</span>
-        </div>
-
-        <div class="cert-card">
-          <div class="cert-logo-wrap pentest"><i class="fas fa-bug"></i></div>
-          <div class="cert-body">
-            <h4>Méthodologies de Pentest — Reconnaissance Passive & Active</h4>
-            <span class="cert-by">Alphorme</span>
-            <span class="cert-when"><i class="fas fa-calendar-check"></i> 2024</span>
-          </div>
-          <div class="cert-actions">
-            <button class="cert-view" onclick="viewCert('docs/methodologies-de-pentest---reconnaissance-passive-et-active.pdf','Méthodologies de Pentest — Alphorme')" title="Visualiser"><i class="fas fa-eye"></i></button>
-            <a href="docs/methodologies-de-pentest---reconnaissance-passive-et-active.pdf" target="_blank" class="cert-dl" title="Télécharger"><i class="fas fa-download"></i></a>
-            <span class="cert-badge verified"><i class="fas fa-check-circle"></i> Vérifié</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- Attestations Alphorme -->
-    <div class="cert-block">
-      <h3 class="cert-block-title"><i class="fas fa-certificate"></i> Attestations de Formation — Alphorme</h3>
-      <div class="alphorme-grid">
-
-        <div class="alph-card">
-          <div class="alph-icon-wrap"><i class="fas fa-network-wired"></i></div>
-          <div class="alph-body">
-            <h4>Fondamentaux des Réseaux — CCNA 200-301</h4>
-            <span class="alph-by">Alphorme · 2024</span>
-          </div>
-          <div class="alph-actions">
-            <button class="cert-view" onclick="viewCert('docs/cisco-ccna-200-301---les-fondamentaux-des-reseaux.pdf','Fondamentaux des Réseaux CCNA 200-301 — Alphorme')" title="Visualiser"><i class="fas fa-eye"></i></button>
-            <a href="docs/cisco-ccna-200-301---les-fondamentaux-des-reseaux.pdf" target="_blank" class="cert-dl" title="Télécharger"><i class="fas fa-download"></i></a>
-          </div>
-        </div>
-
-        <div class="alph-card">
-          <div class="alph-icon-wrap"><i class="fas fa-shield-alt"></i></div>
-          <div class="alph-body">
-            <h4>Fondamentaux de la Sécurité Réseau — CCNA 200-301</h4>
-            <span class="alph-by">Alphorme · 2024</span>
-          </div>
-          <div class="alph-actions">
-            <button class="cert-view" onclick="viewCert('docs/ccna-200-301---fondamentaux-de-la-securite-reseau.pdf','Fondamentaux Sécurité Réseau CCNA 200-301 — Alphorme')" title="Visualiser"><i class="fas fa-eye"></i></button>
-            <a href="docs/ccna-200-301---fondamentaux-de-la-securite-reseau.pdf" target="_blank" class="cert-dl" title="Télécharger"><i class="fas fa-download"></i></a>
-          </div>
-        </div>
-
-        <div class="alph-card">
-          <div class="alph-icon-wrap"><i class="fas fa-chart-line"></i></div>
-          <div class="alph-body">
-            <h4>Gestion & Surveillance du Réseau Cisco — CCNA 200-301</h4>
-            <span class="alph-by">Alphorme · 2024</span>
-          </div>
-          <div class="alph-actions">
-            <button class="cert-view" onclick="viewCert('docs/ccna-200-301---gestion-et-surveillance-du-reseau-cisco.pdf','Gestion & Surveillance Réseau Cisco — Alphorme')" title="Visualiser"><i class="fas fa-eye"></i></button>
-            <a href="docs/ccna-200-301---gestion-et-surveillance-du-reseau-cisco.pdf" target="_blank" class="cert-dl" title="Télécharger"><i class="fas fa-download"></i></a>
-          </div>
-        </div>
-
-        <div class="alph-card">
-          <div class="alph-icon-wrap"><i class="fas fa-virus"></i></div>
-          <div class="alph-body">
-            <h4>Analyse de Malware 1&2 — Guide Complet</h4>
-            <span class="alph-by">Alphorme · 2024</span>
-          </div>
-          <div class="alph-actions">
-            <button class="cert-view" onclick="viewCert('docs/analyse-de-malware-1-2---guide-complet.pdf','Analyse de Malware 1&2 — Alphorme')" title="Visualiser"><i class="fas fa-eye"></i></button>
-            <a href="docs/analyse-de-malware-1-2---guide-complet.pdf" target="_blank" class="cert-dl" title="Télécharger"><i class="fas fa-download"></i></a>
-          </div>
-        </div>
-
-        <div class="alph-card">
-          <div class="alph-icon-wrap"><i class="fas fa-user-shield"></i></div>
-          <div class="alph-body">
-            <h4>Blue Team — L'Essentiel pour l'Analyste SOC</h4>
-            <span class="alph-by">Alphorme · 2024</span>
-          </div>
-          <div class="alph-actions">
-            <button class="cert-view" onclick="viewCert('docs/blue-team----lessentiel-pour-lanalyste-soc.pdf','Blue Team — Analyste SOC · Alphorme')" title="Visualiser"><i class="fas fa-eye"></i></button>
-            <a href="docs/blue-team----lessentiel-pour-lanalyste-soc.pdf" target="_blank" class="cert-dl" title="Télécharger"><i class="fas fa-download"></i></a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- Stage TICANALYSE -->
-    <div class="cert-block">
-      <h3 class="cert-block-title"><i class="fas fa-flask"></i> Formations Pratiques — Stage TICANALYSE (2026)</h3>
-      <div class="ticanalyse-grid">
-        <div class="ti-item"><i class="fas fa-shield-alt"></i><span>Sécurisation SSH, WAF ModSecurity, Admin Linux Ubuntu Server 24.04 LTS</span></div>
-        <div class="ti-item"><i class="fas fa-cubes"></i><span>Déploiement multi-conteneurs Docker (OpenLDAP, Rocket.Chat, Nextcloud, Portainer, Beszel)</span></div>
-        <div class="ti-item"><i class="fas fa-users-cog"></i><span>Administration annuaire LDAP et intégration multi-services (FreeIPA, Kerberos)</span></div>
-        <div class="ti-item"><i class="fas fa-key"></i><span>Bastion Host Zero Trust Teleport — MFA, audit de sessions SSH rejouables</span></div>
-        <div class="ti-item"><i class="fas fa-eye"></i><span>Monitoring infrastructure : Beszel, Uptime Kuma, Portainer CE</span></div>
-        <div class="ti-item"><i class="fas fa-database"></i><span>Extension LVM et gestion stockage Linux sans interruption de service</span></div>
-      </div>
-    </div>
-
-    <!-- OpenClassrooms -->
-    <div class="cert-block">
-      <h3 class="cert-block-title"><i class="fas fa-graduation-cap"></i> Formation en Ligne — OpenClassrooms</h3>
-      <div class="oc-grid">
-        <div class="oc-item"><i class="fab fa-linux"></i><span>Administrez un système Linux</span></div>
-        <div class="oc-item"><i class="fas fa-network-wired"></i><span>Architecture réseau avec Cisco</span></div>
-        <div class="oc-item"><i class="fas fa-sitemap"></i><span>Concevez votre réseau TCP/IP</span></div>
-        <div class="oc-item"><i class="fas fa-project-diagram"></i><span>Simulez des architectures avec GNS3</span></div>
-        <div class="oc-item"><i class="fab fa-windows"></i><span>Prenez en main Windows Server</span></div>
-        <div class="oc-item"><i class="fas fa-globe"></i><span>Configuration des serveurs DNS</span></div>
-        <div class="oc-item"><i class="fab fa-python"></i><span>Bases du langage Python</span></div>
-        <div class="oc-item"><i class="fab fa-angular"></i><span>Framework Angular</span></div>
-        <div class="oc-item"><i class="fab fa-node-js"></i><span>Node.js</span></div>
-        <div class="oc-item"><i class="fas fa-shipping-fast"></i><span>Conteneurs avec Docker</span></div>
-        <div class="oc-item"><i class="fas fa-cloud"></i><span>Cloud Computing Basics</span></div>
-        <div class="oc-item"><i class="fas fa-tasks"></i><span>Gérez votre projet informatique</span></div>
-      </div>
-    </div>
-
-    <!-- Formations complémentaires -->
-    <div class="cert-block">
-      <h3 class="cert-block-title"><i class="fas fa-chalkboard-teacher"></i> Autres Formations</h3>
-      <div class="other-certs">
-        <div class="oc-item"><i class="fas fa-laptop-code"></i><span>Développement Web Full Stack — Institut WISE (2025) ✅</span></div>
-        <div class="oc-item"><i class="fas fa-brain"></i><span>Machine Learning — Orange Digital Center (2024)</span></div>
-        <div class="oc-item"><i class="fas fa-shopping-cart"></i><span>Développement E-Commerce WordPress — Orange Digital Center (2024)</span></div>
-        <div class="oc-item"><i class="fas fa-table"></i><span>Segmentation Base de Données Excel — Orange Digital Center (2024)</span></div>
-        <div class="oc-item"><i class="fas fa-flag"></i><span>Formation Intensive Anglais B2 — English Institute (2024)</span></div>
-      </div>
-    </div>
-
-  </section>
-
-</div><!-- /main-wrap -->
-
-<!-- ══════════════════════ CTA ══════════════════════ -->
-<section class="cta">
-  <div class="cta-wrap">
-    <div class="cta-text">
-      <h2>Prêt à intégrer une équipe technique</h2>
-      <p>Je recherche un poste junior en administration systèmes, sécurité des SI ou ingénierie réseau. Infrastructures Linux, Zero Trust, SIEM — je suis opérationnel.</p>
-      <div class="cta-chips">
-        <span><i class="fas fa-check"></i> Disponible immédiatement</span>
-        <span><i class="fas fa-map-marker-alt"></i> Ouagadougou & environs</span>
-        <span><i class="fas fa-briefcase"></i> CDI / CDD / Freelance</span>
-      </div>
-    </div>
-    <div class="cta-btns">
-      <a href="mailto:sabdoullatif51@gmail.com?subject=Opportunité%20—%20Ingénieur%20Réseaux%20%26%20Sécurité%20SI" class="btn-primary"><i class="fas fa-envelope"></i> Me contacter</a>
-      <a href="tel:+22663472469" class="btn-ghost"><i class="fas fa-phone"></i> Appeler</a>
-      <button onclick="downloadCV()" class="btn-ghost"><i class="fas fa-download"></i> CV</button>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════ FOOTER ══════════════════════ -->
-<footer class="footer">
-  <div class="footer-wrap">
-    <div class="footer-brand">
-      <div class="logo-mark sm">ALS</div>
-      <div>
-        <p class="f-name">Ahmad Abdoul Latif SAWADOGO</p>
-        <p class="f-role">Ingénieur Réseaux & Sécurité SI</p>
-      </div>
-    </div>
-    <div class="footer-nav">
-      <button onclick="go('about')">À propos</button>
-      <button onclick="go('education')">Formation</button>
-      <button onclick="go('experience')">Expérience</button>
-      <button onclick="go('projects')">Projets</button>
-      <button onclick="go('skills')">Compétences</button>
-      <button onclick="go('certifications')">Certifications</button>
-    </div>
-    <div class="footer-social">
-      <a href="https://www.linkedin.com/in/sawadogo-ahmad-abdoul-latif-b19a71291" target="_blank"><i class="fab fa-linkedin"></i></a>
-      <a href="https://github.com/Ahmad-Abdoul-Lattif" target="_blank"><i class="fab fa-github"></i></a>
-      <a href="mailto:sabdoullatif51@gmail.com"><i class="fas fa-envelope"></i></a>
-      <a href="https://x.com/SawadogoAhmadA2" target="_blank"><i class="fab fa-twitter"></i></a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 Ahmad Abdoul Latif SAWADOGO</span>
-    <span>Mis à jour · Mai 2026</span>
-  </div>
-</footer>
-
-<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></button>
-
-<!-- ══════════════════════ CERT MODAL ══════════════════════ -->
-<div class="cert-modal-overlay" id="certModal" onclick="if(event.target===this)closeCertModal()">
-  <div class="cert-modal">
-    <div class="cert-modal-header">
-      <i class="fas fa-certificate cert-modal-icon"></i>
-      <span class="cert-modal-title" id="certModalTitle">Certificat</span>
-      <div class="cert-modal-actions">
-        <a class="cm-btn dl" id="certModalDl" href="#" download><i class="fas fa-download"></i><span> Télécharger</span></a>
-        <button class="cm-btn cl" onclick="closeCertModal()"><i class="fas fa-times"></i><span> Fermer</span></button>
-      </div>
-    </div>
-    <div class="cert-modal-body" id="certModalBody">
-      <iframe id="certModalFrame" src="" title="Certificat"></iframe>
-    </div>
-  </div>
-</div>
-
-<script src="script.js"></script>
+  </footer>
 </body>
 </html>

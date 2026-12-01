@@ -1,176 +1,194 @@
-'use strict';
+/* Portfolio · Ahmad Abdoul Latif SAWADOGO
+   Vanilla JS, aucun style ni gestionnaire inline (compatible CSP stricte). */
+(function () {
+  'use strict';
 
-const SECTIONS = ['about','education','experience','projects','skills','certifications'];
-let current = 'about';
+  var root = document.documentElement;
+  root.classList.add('js');
 
-/* ── NAVIGATION ── */
-function go(id) {
-  if (!SECTIONS.includes(id) || !document.getElementById(id)) return;
+  /* ---------- Langue ---------- */
 
-  document.querySelectorAll('.sec').forEach(s => { s.classList.remove('active'); s.style.display='none'; });
-  const el = document.getElementById(id);
-  el.style.display = 'block';
-  requestAnimationFrame(() => el.classList.add('active'));
+  var STORAGE_KEY = 'portfolio-lang';
+  var SUPPORTED = ['fr', 'en'];
 
-  document.querySelectorAll('.nl').forEach(b => b.classList.toggle('active', b.dataset.s === id));
-  current = id;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  history.replaceState(null, '', '#' + id);
-  closeMobile();
-}
-
-function initSections() {
-  SECTIONS.forEach(id => { const el = document.getElementById(id); if(el) el.style.display='none'; });
-  const hash = window.location.hash.slice(1);
-  go(SECTIONS.includes(hash) ? hash : 'about');
-}
-
-document.querySelectorAll('.nl').forEach(b => b.addEventListener('click', () => go(b.dataset.s)));
-document.querySelectorAll('.footer-nav button').forEach(b => {
-  b.addEventListener('click', () => {
-    const map = {'À propos':'about','Formation':'education','Expérience':'experience','Projets':'projects','Compétences':'skills','Certifications':'certifications'};
-    go(map[b.textContent.trim()] || 'about');
-  });
-});
-
-/* ── MOBILE MENU ── */
-const hamburger = document.getElementById('hamburger');
-const navLinks  = document.getElementById('navLinks');
-
-function closeMobile() {
-  hamburger?.classList.remove('open');
-  navLinks?.classList.remove('open');
-}
-
-hamburger?.addEventListener('click', () => {
-  hamburger.classList.toggle('open');
-  navLinks.classList.toggle('open');
-});
-document.addEventListener('click', e => {
-  if (!hamburger?.contains(e.target) && !navLinks?.contains(e.target)) closeMobile();
-});
-
-/* ── SCROLL ── */
-const btt = document.getElementById('btt');
-window.addEventListener('scroll', () => {
-  btt?.classList.toggle('show', window.scrollY > 400);
-}, { passive: true });
-
-/* ── KEYBOARD ── */
-document.addEventListener('keydown', e => {
-  if (e.altKey) {
-    const i = SECTIONS.indexOf(current);
-    if (e.key === 'ArrowRight' && i < SECTIONS.length-1) go(SECTIONS[i+1]);
-    if (e.key === 'ArrowLeft'  && i > 0)                  go(SECTIONS[i-1]);
+  function readStoredLang() {
+    try {
+      var value = window.localStorage.getItem(STORAGE_KEY);
+      return SUPPORTED.indexOf(value) !== -1 ? value : null;
+    } catch (e) {
+      return null;
+    }
   }
-  if (e.key === 'Escape') { closeMobile(); closeCertModal(); }
-});
 
-/* ── CV DOWNLOAD ── */
-function downloadCV() {
-  toast('Téléchargement en cours…', 'info');
-  setTimeout(() => {
-    const a = document.createElement('a');
-    a.href = 'https://github.com/Ahmad-Abdoul-Lattif/Mon-CV/raw/master/CV_Ahmad_Sawadogo.pdf';
-    a.download = 'CV_Ahmad_Abdoul_Latif_SAWADOGO.pdf';
-    a.target = '_blank';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    toast('CV téléchargé !', 'success');
-  }, 800);
-}
+  function storeLang(lang) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, lang);
+    } catch (e) { /* stockage indisponible : on ignore */ }
+  }
 
-/* ── TOAST ── */
-function toast(msg, type='info') {
-  document.querySelectorAll('.toast').forEach(t => t.remove());
-  const colors = { success:'#3fb950', info:'#58a6ff', error:'#f85149' };
-  const icons  = { success:'check-circle', info:'info-circle', error:'exclamation-circle' };
-  const el = document.createElement('div');
-  el.className = 'toast';
-  el.innerHTML = `<i class="fas fa-${icons[type]}" style="color:${colors[type]}"></i> ${msg}`;
-  Object.assign(el.style, {
-    position:'fixed', bottom:'72px', right:'24px', zIndex:'9999',
-    background:'#161b22', border:`1px solid ${colors[type]}33`,
-    borderLeft:`3px solid ${colors[type]}`,
-    color:'#e6edf3', padding:'11px 16px', borderRadius:'8px',
-    fontFamily:'Inter,sans-serif', fontSize:'13px',
-    display:'flex', alignItems:'center', gap:'9px',
-    boxShadow:'0 8px 24px rgba(0,0,0,0.5)',
-    animation:'toastIn 0.25s ease', maxWidth:'300px'
-  });
-  document.body.appendChild(el);
-  setTimeout(() => { el.style.animation='toastOut 0.25s ease forwards'; setTimeout(()=>el.remove(),250); }, 3500);
-}
+  function browserLang() {
+    var list = (navigator.languages && navigator.languages.length)
+      ? navigator.languages
+      : [navigator.language || ''];
+    for (var i = 0; i < list.length; i++) {
+      var code = String(list[i]).slice(0, 2).toLowerCase();
+      if (SUPPORTED.indexOf(code) !== -1) return code;
+    }
+    return 'en';
+  }
 
-/* ── ANIMATE ON SCROLL ── */
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; obs.unobserve(e.target); }
-  });
-}, { threshold:0.08, rootMargin:'0px 0px -30px 0px' });
+  function applyLang(lang) {
+    root.lang = lang;
 
-function observeEls() {
-  document.querySelectorAll('.ac-card,.proj-card,.sk-card,.cert-card,.tl-card,.ti-item,.oc-item,.lang-item').forEach((el,i) => {
-    el.style.opacity='0'; el.style.transform='translateY(18px)';
-    el.style.transition=`opacity 0.4s ease ${i*0.035}s, transform 0.4s ease ${i*0.035}s`;
-    obs.observe(el);
-  });
-}
+    var title = document.querySelector('title');
+    if (title && title.dataset[lang]) document.title = title.dataset[lang];
 
-/* ── TERMINAL TYPING ── */
-function typeTerminal() {
-  const cursor = document.querySelector('.t-cursor');
-  if (cursor) setInterval(() => { cursor.style.opacity = cursor.style.opacity==='0'?'1':'0'; }, 600);
-}
+    document.querySelectorAll('meta[data-fr][data-en]').forEach(function (meta) {
+      meta.setAttribute('content', meta.dataset[lang]);
+    });
 
-/* ── POPSTATE ── */
-window.addEventListener('popstate', () => {
-  const hash = window.location.hash.slice(1);
-  if (SECTIONS.includes(hash)) go(hash);
-});
+    var ogLocale = document.querySelector('meta[property="og:locale"]');
+    var ogAlt = document.querySelector('meta[property="og:locale:alternate"]');
+    if (ogLocale) ogLocale.setAttribute('content', lang === 'fr' ? 'fr_FR' : 'en_US');
+    if (ogAlt) ogAlt.setAttribute('content', lang === 'fr' ? 'en_US' : 'fr_FR');
 
-/* ── DYNAMIC STYLES ── */
-const s = document.createElement('style');
-s.textContent = `
-  @keyframes toastIn  { from{opacity:0;transform:translateX(16px)} to{opacity:1;transform:translateX(0)} }
-  @keyframes toastOut { from{opacity:1;transform:translateX(0)} to{opacity:0;transform:translateX(16px)} }
-`;
-document.head.appendChild(s);
+    document.querySelectorAll('[data-aria-fr][data-aria-en]').forEach(function (el) {
+      el.setAttribute('aria-label', el.getAttribute('data-aria-' + lang));
+    });
+    document.querySelectorAll('img[data-alt-fr][data-alt-en]').forEach(function (img) {
+      img.setAttribute('alt', img.getAttribute('data-alt-' + lang));
+    });
+  }
 
-/* ── BOOT ── */
-document.addEventListener('DOMContentLoaded', () => {
-  initSections();
-  setTimeout(observeEls, 150);
-  typeTerminal();
-  console.log('%c Ahmad A.L. SAWADOGO — Portfolio ', 'background:#58a6ff;color:#fff;font-family:monospace;font-size:13px;padding:4px 8px;border-radius:4px;');
-});
+  var currentLang = readStoredLang() || browserLang();
+  applyLang(currentLang);
 
-/* ── CERT VIEWER ── */
-function viewCert(src, title) {
-  const isPdf = src.toLowerCase().endsWith('.pdf');
-  const body  = document.getElementById('certModalBody');
+  var langBtn = document.getElementById('lang-btn');
+  if (langBtn) {
+    langBtn.addEventListener('click', function () {
+      currentLang = currentLang === 'fr' ? 'en' : 'fr';
+      applyLang(currentLang);
+      storeLang(currentLang);
+    });
+  }
 
-  body.innerHTML = isPdf
-    ? `<iframe id="certModalFrame" src="${src}" title="${title}"></iframe>`
-    : `<img src="${src}" alt="${title}" style="width:100%;height:100%;object-fit:contain;display:block;background:var(--bg1)">`;
+  /* ---------- Heure de Ouagadougou (GMT, sans heure d'été) ---------- */
 
-  document.getElementById('certModalTitle').textContent = title;
-  const dl = document.getElementById('certModalDl');
-  dl.href = src;
-  dl.download = src.split('/').pop();
+  var clock = document.getElementById('clock');
+  if (clock) {
+    var options = { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' };
+    var formatter;
+    try {
+      options.timeZone = 'Africa/Ouagadougou';
+      formatter = new Intl.DateTimeFormat('en-GB', options);
+    } catch (e) {
+      options.timeZone = 'UTC';
+      formatter = new Intl.DateTimeFormat('en-GB', options);
+    }
 
-  document.getElementById('certModal').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
+    var tick = function () {
+      var now = new Date();
+      clock.textContent = formatter.format(now);
+      clock.setAttribute('datetime', now.toISOString());
+      window.setTimeout(tick, 1000 - now.getMilliseconds() + 5);
+    };
+    tick();
+  }
 
-function closeCertModal() {
-  const overlay = document.getElementById('certModal');
-  if (!overlay.classList.contains('open')) return;
-  overlay.classList.remove('open');
-  document.getElementById('certModalBody').innerHTML = '';
-  document.body.style.overflow = '';
-}
+  /* ---------- Photo absente : on la retire proprement ---------- */
 
-window.downloadCV  = downloadCV;
-window.go          = go;
-window.viewCert    = viewCert;
-window.closeCertModal = closeCertModal;
+  var portrait = document.getElementById('portrait');
+  var hero = document.querySelector('.hero');
+  if (portrait) {
+    var img = portrait.querySelector('img');
+    var hidePortrait = function () {
+      portrait.hidden = true;
+      if (hero) hero.classList.add('no-photo');
+    };
+    if (!img || (img.complete && img.naturalWidth === 0)) {
+      hidePortrait();
+    } else {
+      img.addEventListener('error', hidePortrait, { once: true });
+    }
+  }
+
+  /* ---------- Menu mobile ---------- */
+
+  var nav = document.querySelector('.nav');
+  var menuBtn = document.querySelector('.menu-btn');
+
+  function setMenu(open) {
+    if (!nav || !menuBtn) return;
+    nav.classList.toggle('is-open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (nav && menuBtn) {
+    menuBtn.addEventListener('click', function () {
+      setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
+    });
+    nav.querySelectorAll('.nav-list a').forEach(function (a) {
+      a.addEventListener('click', function () { setMenu(false); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+        setMenu(false);
+        menuBtn.focus();
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('is-open') && !nav.contains(e.target)) setMenu(false);
+    });
+    window.matchMedia('(min-width: 64rem)').addEventListener('change', function (mq) {
+      if (mq.matches) setMenu(false);
+    });
+  }
+
+  /* ---------- Lien actif (IntersectionObserver) ---------- */
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-list a[href^="#"]'));
+
+  function setActive(id) {
+    links.forEach(function (a) {
+      if (id && a.getAttribute('href') === '#' + id) {
+        a.setAttribute('aria-current', 'location');
+      } else {
+        a.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  if ('IntersectionObserver' in window && links.length) {
+    var watched = Array.prototype.slice.call(document.querySelectorAll('main > section[id]'));
+    var footer = document.getElementById('footer');
+
+    // Une bande fine au tiers haut de l'écran : la section qui la traverse est la section courante.
+    var sectionObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        setActive(el.id === 'top' ? null : (el.getAttribute('data-nav') || el.id));
+      });
+    }, { rootMargin: '-35% 0px -60% 0px', threshold: 0 });
+
+    watched.forEach(function (s) { sectionObserver.observe(s); });
+
+    // En bas de page, la section Contact peut ne jamais atteindre la bande : le pied de page la force.
+    if (footer) {
+      new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) setActive('contact');
+      }, { threshold: 0.6 }).observe(footer);
+    }
+  }
+
+  /* ---------- Ancre vers un projet fermé : on l'ouvre ---------- */
+
+  function openTargetDetails() {
+    var id = window.location.hash.slice(1);
+    if (!id) return;
+    var target = document.getElementById(id);
+    if (target && target.tagName === 'DETAILS') target.open = true;
+  }
+  window.addEventListener('hashchange', openTargetDetails);
+  openTargetDetails();
+})();
